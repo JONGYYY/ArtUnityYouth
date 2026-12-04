@@ -40,7 +40,7 @@ export default function EventsClient({
   return (
     <Layout>
       {/* ── Page header ─────────────────────────────────────── */}
-      <section className="pt-28 pb-5 bg-cream texture-dots">
+      <section className="pt-28 pb-4 bg-cream texture-dots">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={fadeIn}>
             <span className="label-accent block mb-1">What&apos;s Happening</span>
@@ -55,9 +55,9 @@ export default function EventsClient({
       </section>
 
       {/* ── Past / Key Events ─────────────────────────────────── */}
-      <section id="past" className="pt-5 pb-20 bg-parch texture-dots">
+      <section id="past" className="pt-4 pb-20 bg-parch texture-dots">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-4">
+          <div className="mb-3">
             <h2 className="font-heading text-3xl text-ink">Key Events</h2>
           </div>
 
@@ -66,7 +66,7 @@ export default function EventsClient({
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
             variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 xl:gap-x-6 xl:gap-y-3"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 xl:gap-x-4 xl:gap-y-2"
           >
             {pastEvents.map((ev, i) => (
               <motion.article
@@ -74,24 +74,24 @@ export default function EventsClient({
                 variants={cardVariant}
                 whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
                 style={{ rotate: tilts[i % tilts.length] }}
-                className="polaroid cursor-pointer"
+                className="polaroid cursor-pointer xl:!p-1.5 xl:!pb-[18px]"
               >
                 <Link href={ev.href ?? `/events/${ev.slug}`} className="block focus-visible:outline-none">
-                  <div className="relative w-full aspect-[4/3] xl:aspect-[16/10] bg-parch overflow-hidden">
+                  <div className="relative w-full aspect-[4/3] xl:aspect-[7/5] bg-parch overflow-hidden">
                     <SmartImage
                       src={ev.coverImage}
                       alt={ev.title}
                       placeholderText={ev.title}
-                      className="object-cover"
+                      className="object-cover object-[center_30%]"
                       fill
                       sizes="(max-width:768px) 100vw, (max-width:1280px) 33vw, 20vw"
                     />
                   </div>
-                  <div className="pt-4 xl:pt-3 pb-1 px-1">
+                  <div className="pt-4 xl:pt-2 pb-1 px-1">
                     <h3 className="font-heading text-base text-ink mb-0.5">{ev.title}</h3>
                     {ev.date && <p className="font-accent text-sm text-rust mb-0.5">{ev.date}</p>}
                     {ev.location && <p className="font-body text-xs text-ink/50 mb-1">{ev.location}</p>}
-                    <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
+                    <p className="font-body text-xs text-ink/60 leading-relaxed xl:leading-[1.4] line-clamp-2">
                       {ev.description}
                     </p>
                   </div>
