@@ -7,6 +7,8 @@ import SmartImage from '../../components/common/SmartImage';
 import Button from '../../components/common/Button';
 import { getUpcomingFriday, formatFridayLong } from '../../lib/friday';
 import type { EventItem, SessionInfo } from '../../lib/content';
+import { RMH_TIME_COMPACT, type RmhDate } from '../../lib/rmhDates';
+import RmhDateBadge, { rmhFlyerContainerStyle } from '../../components/events/RmhDateBadge';
 
 const tilts = [1.5, -1.2, 1.8, -1.5, 1.1, -1.8, 1.4, -1.0];
 
@@ -27,10 +29,12 @@ export default function EventsClient({
   upcomingEvents,
   pastEvents,
   sessionInfo,
+  rmhDates,
 }: {
   upcomingEvents: EventItem[];
   pastEvents: EventItem[];
   sessionInfo: SessionInfo;
+  rmhDates: RmhDate[];
 }) {
   const fridayDate = formatFridayLong(getUpcomingFriday());
   return (
@@ -283,20 +287,25 @@ export default function EventsClient({
               className="polaroid cursor-pointer"
             >
               <Link href="/events/ronald-mcdonald-card-delivery" className="block focus-visible:outline-none">
-                <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden">
+                <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden" style={rmhFlyerContainerStyle}>
                   <SmartImage
-                    src="/images/events/rmh-cards/monthly-delivery-flyer-nov24.jpg"
+                    src="/images/events/rmh-cards/monthly-delivery-flyer-v2.jpg"
                     alt="Monthly Card Delivery & Visits at Ronald McDonald House"
                     placeholderText="Ronald McDonald House Card Delivery"
                     className="object-cover object-top"
                     fill
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
+                  <RmhDateBadge date={rmhDates[0]} />
                 </div>
                 <div className="pt-4 pb-1 px-1">
                   <h3 className="font-heading text-lg text-ink mb-1">Monthly Card Delivery &amp; Visits · Ronald McDonald House</h3>
-                  <p className="font-accent text-sm text-rust mb-1">Last Tuesday of every month · 6:00–7:00 PM</p>
-                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">Next: Tue, Nov 24 &amp; Tue, Dec 29 · Falls Church, VA</p>
+                  <p className="font-accent text-sm text-rust mb-1">Monthly · {RMH_TIME_COMPACT}</p>
+                  {rmhDates.length > 0 && (
+                    <p className="font-body text-xs font-semibold text-ink/70 mb-1">
+                      Next: {rmhDates.map((d) => `${d.weekdayShort}, ${d.monthShort} ${d.day}`).join(' & ')} · Falls Church, VA
+                    </p>
+                  )}
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Help deliver handmade cards and spend time with children and families. Youth
                     volunteers welcome; adult drivers especially needed!
