@@ -36,22 +36,24 @@ export default function EventsClient({
   return (
     <Layout>
       {/* ── Page header ─────────────────────────────────────── */}
-      <section className="pt-36 pb-16 bg-cream texture-dots">
+      <section className="pt-28 pb-5 bg-cream texture-dots">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div initial="hidden" animate="visible" variants={fadeIn} className="max-w-2xl">
-            <span className="label-accent block mb-3">What&apos;s Happening</span>
-            <h1 className="font-display text-[clamp(1.95rem,4.55vw,3.9rem)] leading-[0.95] tracking-[0.01em] text-ink mb-4">EVENTS</h1>
-            <p className="font-body text-base text-ink/60 leading-relaxed">
-              Create, connect, and celebrate community through art.
-            </p>
+          <motion.div initial="hidden" animate="visible" variants={fadeIn}>
+            <span className="label-accent block mb-1">What&apos;s Happening</span>
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+              <h1 className="font-display text-[clamp(1.95rem,4.55vw,3.9rem)] leading-[0.95] tracking-[0.01em] text-ink">EVENTS</h1>
+              <p className="font-body text-base text-ink/60 leading-relaxed">
+                Create, connect, and celebrate community through art.
+              </p>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* ── Past / Key Events ─────────────────────────────────── */}
-      <section id="past" className="py-20 bg-parch texture-dots">
+      <section id="past" className="pt-5 pb-20 bg-parch texture-dots">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-10">
+          <div className="mb-4">
             <h2 className="font-heading text-3xl text-ink">Key Events</h2>
           </div>
 
@@ -60,7 +62,7 @@ export default function EventsClient({
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
             variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 xl:gap-x-6 xl:gap-y-3"
           >
             {pastEvents.map((ev, i) => (
               <motion.article
@@ -71,17 +73,17 @@ export default function EventsClient({
                 className="polaroid cursor-pointer"
               >
                 <Link href={ev.href ?? `/events/${ev.slug}`} className="block focus-visible:outline-none">
-                  <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden">
+                  <div className="relative w-full aspect-[4/3] xl:aspect-[16/10] bg-parch overflow-hidden">
                     <SmartImage
                       src={ev.coverImage}
                       alt={ev.title}
                       placeholderText={ev.title}
                       className="object-cover"
                       fill
-                      sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 25vw"
+                      sizes="(max-width:768px) 100vw, (max-width:1280px) 33vw, 20vw"
                     />
                   </div>
-                  <div className="pt-4 pb-1 px-1">
+                  <div className="pt-4 xl:pt-3 pb-1 px-1">
                     <h3 className="font-heading text-base text-ink mb-0.5">{ev.title}</h3>
                     {ev.date && <p className="font-accent text-sm text-rust mb-0.5">{ev.date}</p>}
                     {ev.location && <p className="font-body text-xs text-ink/50 mb-1">{ev.location}</p>}
