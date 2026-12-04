@@ -76,7 +76,7 @@ export default function Hero({ slides }: { slides: CarouselSlide[] }) {
               <span className="label-accent block !text-[1.375rem] sm:!text-3xl leading-snug">
                 <span className="inline-block mr-1.5 text-[1.15em] leading-none">✦</span>
                 <span className="whitespace-nowrap">Youth-led · Nonprofit ·</span>{' '}
-                <span className="whitespace-nowrap">Rockville, MD</span>
+                <span className="whitespace-nowrap">Rockville, MD · Est. 2023</span>
               </span>
             </motion.div>
 
