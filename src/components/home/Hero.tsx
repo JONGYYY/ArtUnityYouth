@@ -84,7 +84,7 @@ export default function Hero({ slides }: { slides: CarouselSlide[] }) {
             <div className="overflow-hidden leading-none">
               <motion.span
                 custom={0} initial="hidden" animate="visible" variants={wordReveal}
-                className="block font-display text-display-xl text-ink"
+                className="block font-display text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.92] tracking-[0.01em] text-ink"
               >
                 UNITING
               </motion.span>
@@ -95,7 +95,7 @@ export default function Hero({ slides }: { slides: CarouselSlide[] }) {
               custom={1} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.18, ease: 'easeOut' }}
               className="block font-display text-ink leading-none whitespace-nowrap"
-              style={{ fontSize: 'clamp(5.5rem, 13vw, 11rem)' }}
+              style={{ fontSize: 'clamp(4.125rem, 9.75vw, 8.25rem)' }}
             >
               DIVERSE
             </motion.span>
@@ -104,7 +104,7 @@ export default function Hero({ slides }: { slides: CarouselSlide[] }) {
             <div className="overflow-hidden leading-none mb-5">
               <motion.span
                 custom={2} initial="hidden" animate="visible" variants={wordReveal}
-                className="block font-display text-display-xl text-ink"
+                className="block font-display text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.92] tracking-[0.01em] text-ink"
               >
                 YOUTH
               </motion.span>
