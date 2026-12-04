@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { FALLBACK_SLIDES, type CarouselSlide } from '../../lib/carousel-slides';
+import type { SiteStats } from '../../lib/content';
+import ImpactStats from './ImpactStats';
 
 /* ── Carousel ─────────────────────────────────────────────────── */
 const INTERVAL_MS = 10000;
@@ -36,7 +38,15 @@ const slideVariants = {
 
 // Slides come from the Homepage Carousel admin section (carousel_slides),
 // or the built-in fallback list when that table is empty or unreachable.
-export default function Hero({ slides }: { slides: CarouselSlide[] }) {
+export default function Hero({
+  slides,
+  stats,
+  statsUpdated,
+}: {
+  slides: CarouselSlide[];
+  stats: SiteStats;
+  statsUpdated: string;
+}) {
   const [index, setIndex]   = useState(0);
   const [paused, setPaused] = useState(false);
   const images = slides.length ? slides : FALLBACK_SLIDES;
@@ -172,20 +182,7 @@ export default function Hero({ slides }: { slides: CarouselSlide[] }) {
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            {/* Stats — 2x2 on small screens, 4 across from sm up */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 border border-ink/10 rounded-sm mb-8">
-              {[
-                { number: '3,000+', label: 'People Impacted',    border: 'border-r border-b sm:border-b-0' },
-                { number: '70+',    label: 'Art Events',         border: 'border-b sm:border-b-0 sm:border-r' },
-                { number: '150+',   label: 'Volunteers',         border: 'border-r' },
-                { number: '50+',    label: 'Community Partners', border: '' },
-              ].map(s => (
-                <div key={s.label} className={`px-2 lg:px-1 py-6 text-center border-ink/10 ${s.border}`}>
-                  <div className="font-display text-5xl lg:text-[2.6rem] xl:text-[3.25rem] text-rust mb-1 leading-none">{s.number}</div>
-                  <div className="font-body text-[11px] sm:text-[10px] xl:text-[11px] text-ink/50 tracking-wide xl:tracking-normal uppercase leading-tight text-balance">{s.label}</div>
-                </div>
-              ))}
-            </div>
+            <ImpactStats stats={stats} updatedLabel={statsUpdated} />
 
             {/* Image frame */}
             <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden shadow-card-hover border border-ink/10">

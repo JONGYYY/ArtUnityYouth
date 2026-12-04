@@ -11,12 +11,20 @@ async function count(table: string): Promise<number | null> {
   return c ?? 0;
 }
 
+async function siteStats() {
+  const supabase = getServiceClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from('site_stats').select('volunteers').eq('id', 1).maybeSingle();
+  return error || !data ? null : (data as { volunteers: number });
+}
+
 export default async function AdminOverview() {
-  const [events, sessions, rsvps, slides] = await Promise.all([
+  const [events, sessions, rsvps, slides, stats] = await Promise.all([
     count('events'),
     count('friday_sessions'),
     count('friday_signups'),
     count('carousel_slides'),
+    siteStats(),
   ]);
 
   const cards = [
@@ -24,6 +32,7 @@ export default async function AdminOverview() {
     { label: 'Friday Sessions', value: sessions, href: '/admin/friday-sessions', cta: 'Manage sessions' },
     { label: 'Friday RSVPs', value: rsvps, href: '/admin/rsvps', cta: 'View sign-ups' },
     { label: 'Homepage Carousel', value: slides, href: '/admin/carousel', cta: 'Manage photos' },
+    { label: 'Site Stats · Volunteers', value: stats?.volunteers ?? null, href: '/admin/stats', cta: 'Update impact numbers' },
   ];
 
   const notConfigured = events === null && sessions === null && rsvps === null;

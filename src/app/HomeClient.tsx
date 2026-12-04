@@ -9,6 +9,7 @@ import SmartImage from '../components/common/SmartImage';
 import MissionGallery from '../components/home/MissionGallery';
 import ScrollVibe from '../components/home/ScrollVibe';
 import type { CarouselSlide } from '../lib/carousel-slides';
+import type { SiteStats } from '../lib/content';
 
 const stagger = {
   hidden: {},
@@ -47,14 +48,22 @@ const impactItems = [
   },
 ];
 
-export default function HomeClient({ slides }: { slides: CarouselSlide[] }) {
+export default function HomeClient({
+  slides,
+  stats,
+  statsUpdated,
+}: {
+  slides: CarouselSlide[];
+  stats: SiteStats;
+  statsUpdated: string;
+}) {
   const [missionRef, missionInView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const [impactRef,  impactInView]  = useInView({ triggerOnce: true, threshold: 0.08 });
 
   return (
     <Layout>
       <ScrollVibe />
-      <Hero slides={slides} />
+      <Hero slides={slides} stats={stats} statsUpdated={statsUpdated} />
 
       {/* ── Mission ──────────────────────────────────────────── */}
       <motion.section

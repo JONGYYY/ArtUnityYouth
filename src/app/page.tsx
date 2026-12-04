@@ -1,9 +1,9 @@
 import HomeClient from './HomeClient';
-import { getCarouselSlides } from '../lib/content';
+import { formatStatsUpdated, getCarouselSlides, getSiteStats } from '../lib/content';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const slides = await getCarouselSlides();
-  return <HomeClient slides={slides} />;
+  const [slides, stats] = await Promise.all([getCarouselSlides(), getSiteStats()]);
+  return <HomeClient slides={slides} stats={stats} statsUpdated={formatStatsUpdated(stats.updatedAt)} />;
 }

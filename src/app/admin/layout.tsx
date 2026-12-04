@@ -10,6 +10,7 @@ const navItems = [
   { name: 'Friday Sessions', href: '/admin/friday-sessions' },
   { name: 'RSVPs', href: '/admin/rsvps' },
   { name: 'Homepage Carousel', href: '/admin/carousel' },
+  { name: 'Site Stats', href: '/admin/stats' },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
