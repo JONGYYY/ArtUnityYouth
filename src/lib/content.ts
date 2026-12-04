@@ -156,3 +156,51 @@ export async function getSessionInfo(): Promise<SessionInfo> {
     return FALLBACK_INFO;
   }
 }
+
+// ── Homepage impact stats (Admin → Site Stats, table `site_stats`) ──
+
+export type SiteStats = {
+  peopleImpacted: number;
+  artEvents: number;
+  volunteers: number;
+  communityPartners: number;
+  updatedAt: string;
+};
+
+export const FALLBACK_STATS: SiteStats = {
+  peopleImpacted: 3000,
+  artEvents: 70,
+  volunteers: 165,
+  communityPartners: 50,
+  updatedAt: '2026-12-04T17:00:00Z',
+};
+
+export function toSiteStats(row: Record<string, unknown> | null | undefined): SiteStats | null {
+  if (!row) return null;
+  const num = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
+  return {
+    peopleImpacted: num(row.people_impacted, FALLBACK_STATS.peopleImpacted),
+    artEvents: num(row.art_events, FALLBACK_STATS.artEvents),
+    volunteers: num(row.volunteers, FALLBACK_STATS.volunteers),
+    communityPartners: num(row.community_partners, FALLBACK_STATS.communityPartners),
+    updatedAt: typeof row.updated_at === 'string' ? row.updated_at : FALLBACK_STATS.updatedAt,
+  };
+}
+
+export async function getSiteStats(): Promise<SiteStats> {
+  try {
+    const supabase = createSupabaseServerClient();
+    const { data, error } = await supabase.from('site_stats').select('*').eq('id', 1).maybeSingle();
+    if (error) return FALLBACK_STATS;
+    return toSiteStats(data) ?? FALLBACK_STATS;
+  } catch {
+    return FALLBACK_STATS;
+  }
+}
+
+/** "Dec 4", in Eastern time. Formatted on the server so client hydration matches. */
+export function formatStatsUpdated(iso: string): string {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }).format(
+    new Date(iso),
+  );
+}
