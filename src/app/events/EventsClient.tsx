@@ -40,7 +40,7 @@ export default function EventsClient({
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={fadeIn} className="max-w-2xl">
             <span className="label-accent block mb-3">What&apos;s Happening</span>
-            <h1 className="font-display text-display-lg text-ink mb-4">EVENTS</h1>
+            <h1 className="font-display text-[clamp(1.95rem,4.55vw,3.9rem)] leading-[0.95] tracking-[0.01em] text-ink mb-4">EVENTS</h1>
             <p className="font-body text-base text-ink/60 leading-relaxed">
               Create, connect, and celebrate community through art.
             </p>
