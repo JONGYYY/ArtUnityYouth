@@ -10,6 +10,7 @@ export type CarouselSlide = {
 // Keep in sync with the seed in supabase/homepage-carousel.sql.
 export const FALLBACK_SLIDES: CarouselSlide[] = [
   { imageUrl: '/images/about/mission.jpg',                                caption: 'Youth creating art together' },
+  { imageUrl: '/images/carousel/hand-drawn-holiday-cards.jpg',            caption: 'Hand-drawn holiday cards made by ArtUnity Youth volunteers' },
   { imageUrl: '/images/carousel/senior-residents-group.jpg',              caption: 'Card-making with senior residents' },
   { imageUrl: '/images/carousel/senior-resident-sharing-card.jpg',        caption: 'Sharing a handmade card with a senior resident' },
   { imageUrl: '/images/carousel/senior-residents-card-table.jpg',         caption: 'Handmade cards at the senior residents event' },
