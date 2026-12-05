@@ -156,6 +156,12 @@ const ambassadorMembers = [
     image: '/images/team/wendy-tran.jpg',
     bio: 'Wendy Tran is a student at Julius West Middle School who carries her colored pencil box almost everywhere she goes. If you ever need a colorful note or a handmade card, just ask Wendy! Besides art, she loves outdoor activities and volunteering for community projects that help protect nature. As an ArtUnity Youth Ambassador, Wendy hopes to let her artwork speak for her, sharing her creativity and care for the community through artwork she makes.',
   },
+  {
+    name: 'Ben Weinstein',
+    role: 'Youth Ambassador',
+    image: '/images/team/ben-weinstein.jpg',
+    bio: 'Ben Weinstein is a student at Tilden Middle School. He loves spending time with his friends playing video games, and his favorite subject is math. A year ago, he began learning to play the trumpet and ice hockey. Through ArtUnity Youth\u2019s free art training classes, he developed his drawing skills and learned how to use colors creatively. Now, as a Youth Ambassador, he is excited to put what he has learned into practice by participating in volunteer events and giving back to his community through art.',
+  },
 ];
 
 const advisorMembers = [
