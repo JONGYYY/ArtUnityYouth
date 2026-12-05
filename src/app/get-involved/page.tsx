@@ -142,15 +142,15 @@ export default function GetInvolvedPage() {
                   )}
                 </form>
               </div>
-              <div className="order-1 lg:order-2">
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-card border border-ink/10">
+              <div className="order-1 lg:order-2 lg:self-center">
+                <div className="relative w-full max-w-[24rem] mx-auto aspect-[4/3] rounded-2xl overflow-hidden shadow-card border border-ink/10">
                   <SmartImage
                     src="/images/about/mission.jpg"
                     alt="Youth creating art together"
                     placeholderText="Get Involved"
                     className="object-cover"
                     fill
-                    sizes="(max-width:768px) 100vw, 50vw"
+                    sizes="(max-width:768px) 100vw, 384px"
                   />
                 </div>
               </div>
