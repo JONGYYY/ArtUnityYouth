@@ -15,6 +15,12 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as any } },
 };
 
+const dates = [
+  { label: 'Friday, November 6, 2026', time: '4:00 – 6:00 PM' },
+  { label: 'Friday, November 20, 2026', time: '4:00 – 6:00 PM' },
+  { label: 'Friday, December 18, 2026', time: '4:00 – 5:00 PM', note: 'Experienced ArtUnity volunteers · up to 10 spots' },
+];
+
 export default function TravilleCardMaking() {
   return (
     <Layout>
@@ -38,7 +44,7 @@ export default function TravilleCardMaking() {
               >
                 <Image
                   src="/images/events/traville-card-making/flyer.jpg"
-                  alt="Volunteer Card-Making Event at The Gardens of Traville flyer"
+                  alt="Card-Making with Senior Residents at The Gardens of Traville flyer"
                   width={1080}
                   height={1620}
                   className="w-full h-auto"
@@ -55,28 +61,28 @@ export default function TravilleCardMaking() {
                   variants={fadeUp}
                   className="font-display text-4xl sm:text-5xl text-ink mb-5 leading-none tracking-wide"
                 >
-                  VOLUNTEER CARD-MAKING
+                  CARD-MAKING WITH
+                  <br />
+                  SENIOR RESIDENTS
                   <br />
                   AT THE GARDENS OF TRAVILLE
                 </motion.h1>
 
                 <motion.p variants={fadeUp} className="font-body text-base text-ink/70 leading-relaxed mb-6">
-                  Experienced ArtUnity Volunteers, join us at{' '}
+                  Join ArtUnity Youth at{' '}
                   <strong className="text-ink">The Gardens of Traville Senior Apartments</strong> to create
-                  greeting cards together with the residents!
+                  greeting cards together with the residents, share stories, and bring some joy to their day!
                 </motion.p>
 
-                <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                  <div className="bg-parch/60 border border-ink/10 rounded-sm px-5 py-4">
-                    <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">When</div>
-                    <div className="font-accent text-lg text-rust leading-tight">Friday, December 18, 2026</div>
-                    <div className="font-body text-sm text-ink/60">4:00 – 5:00 PM</div>
-                  </div>
-                  <div className="bg-parch/60 border border-ink/10 rounded-sm px-5 py-4">
-                    <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">Spots</div>
-                    <div className="font-accent text-lg text-rust leading-tight">Up to 10 volunteers</div>
-                    <div className="font-body text-sm text-ink/60">For experienced ArtUnity volunteers only</div>
-                  </div>
+                <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                  {dates.map((d) => (
+                    <div key={d.label} className="bg-parch/60 border border-ink/10 rounded-sm px-5 py-4">
+                      <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">When</div>
+                      <div className="font-accent text-lg text-rust leading-tight">{d.label}</div>
+                      <div className="font-body text-sm text-ink/60">{d.time}</div>
+                      {d.note && <div className="font-body text-xs text-ink/50 mt-1">{d.note}</div>}
+                    </div>
+                  ))}
                 </motion.div>
 
                 <motion.div variants={fadeUp} className="mb-10">
@@ -87,8 +93,8 @@ export default function TravilleCardMaking() {
 
                 {/* Sign-up */}
                 <motion.div variants={fadeUp}>
-                  <EventSignupForm event="Volunteer Card-Making Event at The Gardens of Traville (Friday, December 18, 2026)">
-                    <p>This event is for experienced ArtUnity volunteers only (up to 10 spots).</p>
+                  <EventSignupForm event="Card-Making with Senior Residents — The Gardens of Traville (Nov 6, Nov 20 & Dec 18, 2026)">
+                    <p>The December 18 session is for experienced ArtUnity volunteers only (up to 10 spots).</p>
                     <p>
                       First time with ArtUnity? Please sign up for our{' '}
                       <Link href="/events/friday-sessions" className="underline hover:text-rust transition-colors">
