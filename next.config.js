@@ -7,6 +7,7 @@ const nextConfig = {
     return [
       { source: '/events/winter-card-making', destination: '/events/raphael-house-card-making', permanent: true },
       { source: '/events/ronald-mcdonald-card-dropoff', destination: '/events/ronald-mcdonald-card-delivery', permanent: true },
+      { source: '/events/senior-card-making', destination: '/events/traville-card-making', permanent: true },
     ];
   },
   images: {
