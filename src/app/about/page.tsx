@@ -43,31 +43,31 @@ const eventLeadMembers = [
     name: 'Samia Guled',
     role: 'Event Lead',
     image: '/images/team/samia.png',
-    bio: 'Samia Guled is a ninth-grade student at Magruder High School. She enjoys meeting new people, making friends, and helping others. Samia loves drawing, creating art, and making DIY projects. In her free time, she enjoys listening to music, playing games with family and friends, and watching web series. She is excited to bring her creativity, positive energy, and collaborative spirit to the team.',
+    bio: 'Samia Guled is a student at Magruder High School. She enjoys meeting new people, making friends, and helping others. Samia loves drawing, creating art, and making DIY projects. In her free time, she enjoys listening to music, playing games with family and friends, and watching web series. She is excited to bring her creativity, positive energy, and collaborative spirit to the team.',
   },
   {
     name: 'Savannah Charles',
     role: 'Event Lead',
     image: '/images/team/savannah.png',
-    bio: 'Savannah Charles is a ninth-grade student at Walter Johnson High School. She is passionate about learning, staying active, and encouraging others to reach their full potential. Outside of school, she enjoys playing tennis and volleyball. Savannah has held several leadership roles and takes pride in approaching each responsibility with care and dedication. She looks forward to continuing to learn, grow, and use her leadership skills to make a positive impact in her community.',
+    bio: 'Savannah Charles is a student at Walter Johnson High School. She is passionate about learning, staying active, and encouraging others to reach their full potential. Outside of school, she enjoys playing tennis and volleyball. Savannah has held several leadership roles and takes pride in approaching each responsibility with care and dedication. She looks forward to continuing to learn, grow, and use her leadership skills to make a positive impact in her community.',
   },
   {
     name: 'Adya Karthik Bharadwaaj',
     role: 'Youth Event Lead',
     image: '/images/team/adya.png',
-    bio: 'Hi! I\u2019m Adya Karthik Bharadwaaj, a sophomore at Wootton High School who enjoys sketching, dancing, reading, and connecting with others. Teaching my younger sister how to draw, dance, and solve puzzles helped me discover how much I enjoy supporting children as they learn and grow. ArtUnity Youth has given me a wonderful opportunity to combine my love of art with my passion for mentoring young people. As a Youth Event Lead, I help guide young artists, build their confidence, and create a welcoming environment where everyone feels comfortable exploring their creativity. I\u2019m excited to continue developing as a leader while showing how art can spread kindness, encouragement, and meaningful connections.',
+    bio: 'Hi! I\u2019m Adya Karthik Bharadwaaj, a student at Wootton High School who enjoys sketching, dancing, reading, and connecting with others. Teaching my younger sister how to draw, dance, and solve puzzles helped me discover how much I enjoy supporting children as they learn and grow. ArtUnity Youth has given me a wonderful opportunity to combine my love of art with my passion for mentoring young people. As a Youth Event Lead, I help guide young artists, build their confidence, and create a welcoming environment where everyone feels comfortable exploring their creativity. I\u2019m excited to continue developing as a leader while showing how art can spread kindness, encouragement, and meaningful connections.',
   },
   {
     name: 'Matthew Le',
     role: 'Event Lead',
     image: '/images/team/matthew.jpg',
-    bio: 'Matthew Le is a tenth-grade student at Bethesda-Chevy Chase High School. He enjoys creating artwork, exploring different art styles, and sharing his creativity with the community. He has also pursued his interest in art and design at the Maryland Institute College of Art (MICA). In his free time, he enjoys watching cartoons, especially SpongeBob SquarePants, his favorite animated character. He is excited to bring his imagination, creativity, and enthusiasm to the team.',
+    bio: 'Matthew Le is a student at Bethesda-Chevy Chase High School. He enjoys creating artwork, exploring different art styles, and sharing his creativity with the community. He has also pursued his interest in art and design at the Maryland Institute College of Art (MICA). In his free time, he enjoys watching cartoons, especially SpongeBob SquarePants, his favorite animated character. He is excited to bring his imagination, creativity, and enthusiasm to the team.',
   },
   {
     name: 'Richard Le',
     role: 'Event Lead',
     image: '/images/team/richard.png',
-    bio: 'Richard Le is a ninth-grade student at Bethesda-Chevy Chase High School. He enjoys playing sports, especially basketball with his brother. Richard loves helping others and sharing his passion for art by teaching and encouraging people to explore their creativity. He finds it especially rewarding to see the cards and artwork created by the team delivered to people in need throughout the community. He is excited to bring his kindness, enthusiasm, and love for helping others to the team.',
+    bio: 'Richard Le is a student at Bethesda-Chevy Chase High School. He enjoys playing sports, especially basketball with his brother. Richard loves helping others and sharing his passion for art by teaching and encouraging people to explore their creativity. He finds it especially rewarding to see the cards and artwork created by the team delivered to people in need throughout the community. He is excited to bring his kindness, enthusiasm, and love for helping others to the team.',
   },
 ];
 
@@ -82,7 +82,7 @@ const ambassadorMembers = [
     name: 'Nadia Guled',
     role: 'Outreach & Youth Ambassador',
     image: '/images/team/nadia.png',
-    bio: 'Nadia Guled is a sixth-grade student at Shady Grove Middle School. She enjoys helping others and creating art independently, with friends, and with her siblings. Nadia is excited to collaborate with the team, use her creativity to support the community, and continue learning and growing in her role as an Outreach & Youth Ambassador.',
+    bio: 'Nadia Guled is a student at Shady Grove Middle School. She enjoys helping others and creating art independently, with friends, and with her siblings. Nadia is excited to collaborate with the team, use her creativity to support the community, and continue learning and growing in her role as an Outreach & Youth Ambassador.',
   },
   {
     name: 'Jenna Yang',
