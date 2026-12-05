@@ -37,7 +37,7 @@ export default function RaphaelHouseCardMaking() {
                 className="relative w-full rounded-sm overflow-hidden shadow-card-hover border border-ink/10 lg:sticky lg:top-28"
               >
                 <Image
-                  src="/images/events/raphael-house/flyer.jpg"
+                  src="/images/events/raphael-house/flyer-dec22.jpg"
                   alt="Volunteer Card-Making Event at Raphael House flyer"
                   width={683}
                   height={1024}
@@ -69,8 +69,8 @@ export default function RaphaelHouseCardMaking() {
                 <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                   <div className="bg-parch/60 border border-ink/10 rounded-sm px-5 py-4">
                     <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">When</div>
-                    <div className="font-accent text-lg text-rust leading-tight">December 4, 2026</div>
-                    <div className="font-body text-sm text-ink/60">4:00 – 5:30 PM</div>
+                    <div className="font-accent text-lg text-rust leading-tight">Tue, Dec 22, 2026</div>
+                    <div className="font-body text-sm text-ink/60">4:00 – 5:00 PM</div>
                   </div>
                   <div className="bg-parch/60 border border-ink/10 rounded-sm px-5 py-4">
                     <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">Spots</div>
@@ -90,7 +90,7 @@ export default function RaphaelHouseCardMaking() {
 
                 {/* Sign-up */}
                 <motion.div variants={fadeUp}>
-                  <EventSignupForm event="Volunteer Card-Making Event at Raphael House (December 4, 2026)">
+                  <EventSignupForm event="Volunteer Card-Making Event at Raphael House (December 22, 2026, 4:00–5:00 PM)">
                     <p>This event is for experienced ArtUnity volunteers only (up to 10 spots).</p>
                     <p>
                       First time with ArtUnity? Please sign up for our{' '}
