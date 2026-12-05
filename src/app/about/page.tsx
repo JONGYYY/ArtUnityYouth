@@ -295,7 +295,7 @@ export default function About() {
         variants={stagger}
         initial="hidden"
         animate={missionInView ? 'visible' : 'hidden'}
-        className="pt-28 pb-8 bg-cream texture-dots"
+        className="pt-28 pb-4 bg-cream texture-dots"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
@@ -351,7 +351,7 @@ export default function About() {
       </motion.section>
 
       {/* ── Team ──────────────────────────────────────────────── */}
-      <section ref={teamRef} className="bg-parch py-10 texture-dots md:py-12">
+      <section ref={teamRef} className="bg-parch pt-4 pb-10 texture-dots md:pt-6 md:pb-12">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
           <motion.div
