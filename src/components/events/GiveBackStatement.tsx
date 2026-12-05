@@ -13,27 +13,21 @@ export default function GiveBackStatement({ className = '' }: { className?: stri
       transition={{ duration: 0.5, delay: 0.1 }}
       className={className}
     >
-      <h2 className="font-heading text-2xl text-ink leading-tight mb-1.5">Give Back Through Art</h2>
-      <div className="space-y-1.5 font-body text-sm text-ink/70 leading-relaxed max-w-4xl">
-        <p>
-          ArtUnity Youth is a 501(c)(3) nonprofit organization approved by Montgomery County Public
-          Schools (MCPS) for Student Service Learning (SSL) hours.
-        </p>
-        <p>
-          Join our volunteer events to develop your artistic skills, meet new friends, and create
-          artwork that benefits our community. You can also browse and register for our volunteer
-          opportunities through the{' '}
-          <a
-            href={VOLUNTEER_CENTER_AGENCY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-rust hover:text-ink underline underline-offset-4 transition-colors"
-          >
-            Montgomery County Volunteer Center website ↗
-          </a>
-          .
-        </p>
-      </div>
+      <p className="font-body text-sm text-ink/70 leading-relaxed max-w-4xl">
+        ArtUnity Youth is a 501(c)(3) nonprofit organization approved by Montgomery County Public
+        Schools (MCPS) for Student Service Learning (SSL) hours. Join our volunteer events to develop
+        your artistic skills, meet new friends, and create artwork that benefits our community. You can
+        also browse and register for our volunteer opportunities through the{' '}
+        <a
+          href={VOLUNTEER_CENTER_AGENCY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-rust hover:text-ink underline underline-offset-4 transition-colors"
+        >
+          Montgomery County Volunteer Center website ↗
+        </a>
+        .
+      </p>
     </motion.div>
   );
 }

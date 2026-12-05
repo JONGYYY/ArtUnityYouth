@@ -48,7 +48,7 @@ export default function EventsClient({
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
               <h1 className="font-display text-[clamp(1.95rem,4.55vw,3.9rem)] leading-[0.95] tracking-[0.01em] text-ink">EVENTS</h1>
               <p className="font-body text-base text-ink/60 leading-relaxed">
-                Create, connect, and celebrate community through art.
+                Give Back Through Art
               </p>
             </div>
           </motion.div>
