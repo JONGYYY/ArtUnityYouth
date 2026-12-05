@@ -99,12 +99,10 @@ export default function HomeClient({
                 Art as a Bridge,<br />
                 <em>Not a Wall</em>
               </motion.h2>
-              <motion.p variants={fadeUp} className="font-body text-base text-ink/70 leading-relaxed mb-4 max-w-prose">
-                Society is divided by race, class, and culture. ArtUnity Youth exists at that fault line —
-                organizing hands-on creative experiences that help young people express, heal, and find common ground.
-              </motion.p>
               <motion.p variants={fadeUp} className="font-body text-base text-ink/70 leading-relaxed mb-8 max-w-prose">
-                As a nonprofit 501(c)(3) charity, every program we run depends on community support.
+                Differences in race, class, and culture can build walls between people. Art builds bridges instead.
+                At ArtUnity Youth, young people from every background create side by side, and through shared
+                projects they listen, connect, and discover how much they have in common.
               </motion.p>
               <motion.div variants={fadeUp}>
                 <Button variant="outline" href="/about">
