@@ -89,20 +89,24 @@ export default function HomeClient({
 
             {/* Text */}
             <div>
-              <motion.div variants={fadeUp} className="mb-2">
+              <motion.div variants={fadeUp} className="mb-1">
                 <span className="label-accent text-2xl md:text-3xl">Our Mission</span>
               </motion.div>
               <motion.h2
                 variants={fadeUp}
-                className="font-heading text-[1.9rem] sm:text-[2.55rem] text-ink mb-6 leading-tight"
+                className="font-heading text-[1.9rem] sm:text-[2.55rem] text-ink mb-3 leading-tight"
               >
                 Art as a Bridge,<br />
                 <em>Not a Wall</em>
               </motion.h2>
-              <motion.p variants={fadeUp} className="font-body text-base text-ink/70 leading-relaxed mb-8 max-w-prose">
-                Differences in race, class, and culture can build walls between people. Art builds bridges instead.
-                At ArtUnity Youth, young people from every background create side by side, and through shared
-                projects they listen, connect, and discover how much they have in common.
+              <motion.p variants={fadeUp} className="font-body text-base text-ink/70 leading-[1.6] mb-2.5">
+                Founded in 2023, ArtUnity Youth believes that differences in race, class, and culture can build walls between people, and that art builds bridges instead. Young people from every background create side by side, and through shared projects they listen, connect, and discover how much they have in common.
+              </motion.p>
+              <motion.p variants={fadeUp} className="font-body text-base text-ink/70 leading-[1.6] mb-2.5">
+                Our mission is to nurture young minds through art, fostering creativity, celebrating diversity, and promoting inclusivity through free, art-based events for children, families, and seniors.
+              </motion.p>
+              <motion.p variants={fadeUp} className="font-body text-base text-ink/70 leading-[1.6] mb-5">
+                As a nonprofit 501(c)(3) youth charity, we rely on community support. Your donations, volunteer time, and partnerships keep our programs free and help us build more bridges across our community.
               </motion.p>
               <motion.div variants={fadeUp}>
                 <Button variant="outline" href="/about">

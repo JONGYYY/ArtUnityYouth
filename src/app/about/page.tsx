@@ -328,21 +328,13 @@ export default function About() {
               </motion.h2>
               <div className="max-w-prose space-y-2 font-body text-sm leading-snug text-ink/70">
                 <motion.p variants={fadeUp}>
-                  Founded in 2023, ArtUnity Youth believes in the transformative power of art to break down
-                  barriers and build understanding across diverse communities.
+                  Founded in 2023, ArtUnity Youth believes that differences in race, class, and culture can build walls between people, and that art builds bridges instead. Young people from every background create side by side, and through shared projects they listen, connect, and discover how much they have in common.
                 </motion.p>
                 <motion.p variants={fadeUp}>
-                  Our mission is to nurture young minds through art, fostering creativity,
-                  celebrating diversity, and promoting inclusivity while organizing enriching
-                  art-based events for children.
+                  Our mission is to nurture young minds through art, fostering creativity, celebrating diversity, and promoting inclusivity through free, art-based events for children, families, and seniors.
                 </motion.p>
                 <motion.p variants={fadeUp}>
-                  As a nonprofit 501(c)(3) youth charity organization, we rely on community support to
-                  sustain and expand our programs for the young people we serve.
-                </motion.p>
-                <motion.p variants={fadeUp}>
-                  Through our programs, we aim to bridge gaps between different racial, cultural,
-                  and socioeconomic backgrounds, creating a more connected and empathetic community.
+                  As a nonprofit 501(c)(3) youth charity, we rely on community support. Your donations, volunteer time, and partnerships keep our programs free and help us build more bridges across our community.
                 </motion.p>
               </div>
             </div>
