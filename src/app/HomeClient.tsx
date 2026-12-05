@@ -71,10 +71,10 @@ export default function HomeClient({
         variants={stagger}
         initial="hidden"
         animate={missionInView ? 'visible' : 'hidden'}
-        className="py-28"
+        className="py-14"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-10 lg:gap-16 items-center">
 
             {/* Gallery */}
             <motion.div
@@ -94,7 +94,7 @@ export default function HomeClient({
               </motion.div>
               <motion.h2
                 variants={fadeUp}
-                className="font-heading text-4xl sm:text-5xl text-ink mb-6 leading-tight"
+                className="font-heading text-[1.9rem] sm:text-[2.55rem] text-ink mb-6 leading-tight"
               >
                 Art as a Bridge,<br />
                 <em>Not a Wall</em>
@@ -119,7 +119,7 @@ export default function HomeClient({
       {/* ── Impact ───────────────────────────────────────────── */}
       <section
         ref={impactRef}
-        className="py-28 bg-parch/70 texture-dots"
+        className="py-14 bg-parch/70 texture-dots"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
@@ -127,10 +127,10 @@ export default function HomeClient({
             variants={stagger}
             initial="hidden"
             animate={impactInView ? 'visible' : 'hidden'}
-            className="text-center mb-16"
+            className="text-center mb-8"
           >
             <motion.span variants={fadeUp} className="label-accent block mb-2 text-2xl md:text-3xl">What We Do</motion.span>
-            <motion.h2 variants={fadeUp} className="font-heading text-4xl sm:text-5xl text-ink">
+            <motion.h2 variants={fadeUp} className="font-heading text-[1.9rem] sm:text-[2.55rem] text-ink">
               Our Impact
             </motion.h2>
           </motion.div>
@@ -152,7 +152,7 @@ export default function HomeClient({
                 }}
                 className="bg-cream border border-ink/8 rounded-sm shadow-card hover:shadow-card-hover transition-shadow cursor-default overflow-hidden"
               >
-                <div className="relative aspect-[4/3] bg-parch overflow-hidden">
+                <div className="relative aspect-[13/8] bg-parch overflow-hidden">
                   <SmartImage
                     src={item.image}
                     alt={item.label}
@@ -175,7 +175,7 @@ export default function HomeClient({
             variants={fadeUp}
             initial="hidden"
             animate={impactInView ? 'visible' : 'hidden'}
-            className="text-center mt-14"
+            className="text-center mt-8"
           >
             <Button href="/get-involved" size="lg">
               Get Involved →
@@ -185,10 +185,10 @@ export default function HomeClient({
       </section>
 
       {/* ── CTA band ─────────────────────────────────────────── */}
-      <section className="bg-ink py-24">
+      <section className="bg-ink py-12">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <span className="label-accent text-rust block mb-4">Join the Movement</span>
-          <h2 className="font-heading text-4xl sm:text-5xl text-cream mb-6 leading-tight">
+          <h2 className="font-heading text-[1.9rem] sm:text-[2.55rem] text-cream mb-6 leading-tight">
             Art connects.<br />
             <em className="text-rust">Will you help?</em>
           </h2>
