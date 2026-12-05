@@ -69,6 +69,12 @@ const eventLeadMembers = [
     image: '/images/team/richard.png',
     bio: 'Richard Le is a student at Bethesda-Chevy Chase High School. He enjoys playing sports, especially basketball with his brother. Richard loves helping others and sharing his passion for art by teaching and encouraging people to explore their creativity. He finds it especially rewarding to see the cards and artwork created by the team delivered to people in need throughout the community. He is excited to bring his kindness, enthusiasm, and love for helping others to the team.',
   },
+  {
+    name: 'Ela Weinstein',
+    role: 'Event Lead',
+    image: '/images/team/ela-weinstein.jpg',
+    bio: 'Ela Weinstein is a student at Tilden Middle School who loves visual arts and music. In her free time, she enjoys playing the violin, singing, and listening to music. She looks forward to ArtUnity Youth volunteer events, where she can create artwork for the community while spending time with old friends and making new ones. The two-hour sessions always seem to fly by, and seeing what everyone has accomplished together makes the time feel even more worthwhile. She especially enjoys sharing her passion for art while bringing joy to others in the community.',
+  },
 ];
 
 const ambassadorMembers = [
@@ -238,13 +244,23 @@ function MemberCard({ member, expanded, onToggle }: { member: Member; expanded: 
 
 // Cards stretch to equal heights per row; while a bio is expanded the grid switches to
 // items-start so neighbours keep their own height instead of stretching to match it.
-function TeamGrid({ members, className = '' }: { members: Member[]; className?: string }) {
+const DEFAULT_COLS = 'sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5';
+
+function TeamGrid({
+  members,
+  className = '',
+  cols = DEFAULT_COLS,
+}: {
+  members: Member[];
+  className?: string;
+  cols?: string;
+}) {
   const [expandedName, setExpandedName] = useState<string | null>(null);
 
   return (
     <motion.div
       variants={stagger}
-      className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 ${
+      className={`grid grid-cols-1 ${cols} gap-5 ${
         expandedName ? 'items-start' : 'items-stretch'
       } ${className}`}
     >
@@ -357,7 +373,7 @@ export default function About() {
             <motion.h3 variants={fadeUp} className="font-display text-2xl tracking-widest text-ink/40 uppercase mb-8">
               Event Leads
             </motion.h3>
-            <TeamGrid members={eventLeadMembers} className="mb-16" />
+            <TeamGrid members={eventLeadMembers} cols="sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6" className="mb-16" />
 
             <motion.h3 variants={fadeUp} className="font-display text-2xl tracking-widest text-ink/40 uppercase mb-8">
               Youth Ambassadors
