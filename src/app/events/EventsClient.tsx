@@ -9,6 +9,7 @@ import { getUpcomingFriday, formatFridayLong } from '../../lib/friday';
 import type { EventItem, SessionInfo } from '../../lib/content';
 import { RMH_TIME_COMPACT, type RmhDate } from '../../lib/rmhDates';
 import RmhDateBadge, { rmhFlyerContainerStyle } from '../../components/events/RmhDateBadge';
+import GiveBackCard from '../../components/events/GiveBackCard';
 
 const tilts = [1.5, -1.2, 1.8, -1.5, 1.1, -1.8, 1.4, -1.0];
 
@@ -51,6 +52,7 @@ export default function EventsClient({
               </p>
             </div>
           </motion.div>
+          <GiveBackCard className="mt-4" />
         </div>
       </section>
 
