@@ -8,7 +8,7 @@ import NavAuth from './NavAuth';
 
 const navItems = [
   { name: 'Home',        href: '/' },
-  { name: 'About',       href: '/about' },
+  { name: 'About Us',    href: '/about' },
   { name: 'Events',      href: '/events' },
   { name: 'Get Involved',href: '/get-involved' },
   { name: 'Contact',     href: '/contact' },
