@@ -55,7 +55,7 @@ export default function TravilleCardMaking() {
               {/* Details */}
               <div>
                 <motion.span variants={fadeUp} className="label-accent block mb-3 text-ochre">
-                  Upcoming · Volunteer Event
+                  Upcoming · Nov 6, 20 &amp; Dec 18
                 </motion.span>
                 <motion.h1
                   variants={fadeUp}
@@ -84,6 +84,10 @@ export default function TravilleCardMaking() {
                     </div>
                   ))}
                 </motion.div>
+
+                <motion.p variants={fadeUp} className="font-body text-sm font-semibold text-ink/70 -mt-2 mb-6">
+                  Next: Friday, December 18, 2026 · 4:00–5:00 PM
+                </motion.p>
 
                 <motion.div variants={fadeUp} className="mb-10">
                   <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">Where</div>
