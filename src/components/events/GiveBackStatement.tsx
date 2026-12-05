@@ -22,17 +22,18 @@ export default function GiveBackStatement({ className = '' }: { className?: stri
         <p>
           Join our volunteer events to develop your artistic skills, meet new friends, and create
           artwork that benefits our community. You can also browse and register for our volunteer
-          opportunities through the Montgomery County Volunteer Center website.
+          opportunities through the{' '}
+          <a
+            href={VOLUNTEER_CENTER_AGENCY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-rust hover:text-ink underline underline-offset-4 transition-colors"
+          >
+            Montgomery County Volunteer Center website ↗
+          </a>
+          .
         </p>
       </div>
-      <a
-        href={VOLUNTEER_CENTER_AGENCY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-2.5 inline-block font-body text-sm font-semibold text-rust hover:text-ink underline underline-offset-4 transition-colors"
-      >
-        Find Volunteer Opportunities ↗
-      </a>
     </motion.div>
   );
 }
