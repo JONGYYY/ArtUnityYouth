@@ -3,8 +3,8 @@
 
 create table if not exists site_stats (
   id                 int primary key default 1,
-  people_impacted    int not null default 3000,
-  art_events         int not null default 70,
+  people_impacted    int not null default 3200,
+  art_events         int not null default 75,
   volunteers         int not null default 165,
   community_partners int not null default 50,
   updated_at         timestamptz not null default now(),
