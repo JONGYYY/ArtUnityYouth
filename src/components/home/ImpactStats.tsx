@@ -65,7 +65,7 @@ export default function ImpactStats({ stats, updatedLabel }: { stats: SiteStats;
       </div>
       {items.map((s) => (
         <div key={s.label} className={`px-2 lg:px-1 py-6 text-center border-ink/10 ${s.border}`}>
-          <div className="font-display text-5xl lg:text-[2.6rem] xl:text-[3.25rem] text-rust mb-1 leading-none">
+          <div className="font-display text-[2.55rem] lg:text-[2.2rem] xl:text-[2.75rem] text-rust mb-1 leading-none">
             <CountUp value={s.value} start={inView} />
           </div>
           <div className="font-body text-[11px] sm:text-[10px] xl:text-[11px] text-ink/50 tracking-wide xl:tracking-normal uppercase leading-tight text-balance">{s.label}</div>

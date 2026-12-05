@@ -62,7 +62,7 @@ export default function Hero({
   }, [index, paused, next]);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-cream texture-dots">
+    <section className="relative flex flex-col justify-center overflow-hidden bg-cream texture-dots">
       {/* Drifting blobs */}
       <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
         <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full animate-drift-a"
@@ -73,7 +73,7 @@ export default function Hero({
           style={{ background: 'radial-gradient(circle, rgba(145,54,200,0.08) 0%, transparent 70%)' }} />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20 w-full">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
           {/* ── LEFT — text ─────────────────────────────────────
@@ -94,7 +94,7 @@ export default function Hero({
             <div className="overflow-hidden leading-none">
               <motion.span
                 custom={0} initial="hidden" animate="visible" variants={wordReveal}
-                className="block font-display text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.92] tracking-[0.01em] text-ink"
+                className="block font-display text-[clamp(2.55rem,6.375vw,5.75rem)] leading-[0.92] tracking-[0.01em] text-ink"
               >
                 UNITING
               </motion.span>
@@ -105,7 +105,7 @@ export default function Hero({
               custom={1} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.18, ease: 'easeOut' }}
               className="block font-display text-ink leading-none whitespace-nowrap"
-              style={{ fontSize: 'clamp(4.125rem, 9.75vw, 8.25rem)' }}
+              style={{ fontSize: 'clamp(3.5rem, 8.3vw, 7rem)' }}
             >
               DIVERSE
             </motion.span>
@@ -114,20 +114,20 @@ export default function Hero({
             <div className="overflow-hidden leading-none mb-5">
               <motion.span
                 custom={2} initial="hidden" animate="visible" variants={wordReveal}
-                className="block font-display text-[clamp(3rem,7.5vw,6.75rem)] leading-[0.92] tracking-[0.01em] text-ink"
+                className="block font-display text-[clamp(2.55rem,6.375vw,5.75rem)] leading-[0.92] tracking-[0.01em] text-ink"
               >
                 YOUTH
               </motion.span>
             </div>
 
             {/* Subtitle */}
-            <div className="flex flex-wrap gap-x-3 gap-y-1 items-center mb-10">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 items-center mb-8">
               {['THROUGH', 'THE', 'POWER', 'OF', 'ART'].map((word, i) => (
                 <div key={word} className="overflow-hidden leading-none">
                   <motion.span
                     custom={3 + i} initial="hidden" animate="visible" variants={wordReveal}
                     className={`block font-display leading-none ${
-                      word === 'ART' ? 'text-display-lg text-rust' : 'text-display-md text-ink/50'
+                      word === 'ART' ? 'text-[clamp(2.55rem,5.95vw,5.1rem)] leading-[0.95] tracking-[0.01em] text-rust' : 'text-[clamp(1.7rem,3.4vw,2.975rem)] tracking-[0.01em] text-ink/50'
                     }`}
                   >
                     {word}
@@ -138,7 +138,7 @@ export default function Hero({
 
             {/* Body */}
             <motion.p custom={0} initial="hidden" animate="visible" variants={fadeUp}
-              className="font-body text-base text-ink/70 max-w-md leading-relaxed mb-10"
+              className="font-body text-base text-ink/70 max-w-md leading-relaxed mb-8"
             >
               We bridge divides across race, class, and culture — organizing creative events
               for children that spark joy, build empathy, and leave a mark on communities.
@@ -185,7 +185,7 @@ export default function Hero({
             <ImpactStats stats={stats} updatedLabel={statsUpdated} />
 
             {/* Image frame */}
-            <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden shadow-card-hover border border-ink/10">
+            <div className="relative w-full aspect-[11/7] rounded-sm overflow-hidden shadow-card-hover border border-ink/10">
               <AnimatePresence mode="sync">
                 <motion.div
                   key={current.id}
@@ -260,19 +260,6 @@ export default function Hero({
         </div>
       </div>
 
-      {/* Scroll hint */}
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="font-body text-xs text-ink/30 tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-px h-8 bg-ink/20"
-        />
-      </motion.div>
     </section>
   );
 }
