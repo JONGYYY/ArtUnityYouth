@@ -49,7 +49,7 @@ export default function RaphaelHouseCardMaking() {
               {/* Details */}
               <div>
                 <motion.span variants={fadeUp} className="label-accent block mb-3 text-ochre">
-                  Upcoming · Volunteer Event
+                  Upcoming · Dec 4 &amp; 22
                 </motion.span>
                 <motion.h1
                   variants={fadeUp}
@@ -66,7 +66,12 @@ export default function RaphaelHouseCardMaking() {
                   greeting cards together with the residents!
                 </motion.p>
 
-                <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                  <div className="bg-parch/60 border border-ink/10 rounded-sm px-5 py-4">
+                    <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">When</div>
+                    <div className="font-accent text-lg text-rust leading-tight">Fri, Dec 4, 2026</div>
+                    <div className="font-body text-sm text-ink/60">4:00 – 5:30 PM</div>
+                  </div>
                   <div className="bg-parch/60 border border-ink/10 rounded-sm px-5 py-4">
                     <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">When</div>
                     <div className="font-accent text-lg text-rust leading-tight">Tue, Dec 22, 2026</div>
@@ -78,6 +83,10 @@ export default function RaphaelHouseCardMaking() {
                     <div className="font-body text-sm text-ink/60">For experienced ArtUnity volunteers only</div>
                   </div>
                 </motion.div>
+
+                <motion.p variants={fadeUp} className="font-body text-sm font-semibold text-ink/70 -mt-2 mb-6">
+                  Next: Tuesday, December 22, 2026 · 4:00–5:00 PM
+                </motion.p>
 
                 <motion.div variants={fadeUp} className="mb-10">
                   <div className="text-xs tracking-widest uppercase text-ink/40 mb-1">Where</div>

@@ -237,12 +237,14 @@ export default function EventsClient({
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
                   <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
-                    Dec 22
+                    Dec 4 &amp; 22
                   </span>
                 </div>
                 <div className="pt-4 pb-1 px-1">
                   <h3 className="font-heading text-lg text-ink mb-1">Volunteer Card-Making Event at Raphael House</h3>
-                  <p className="font-accent text-sm text-rust mb-1">December 22, 2026 · 4:00–5:00 PM</p>
+                  <p className="font-accent text-sm text-rust">Fri, Dec 4 · 4:00–5:30 PM</p>
+                  <p className="font-accent text-sm text-rust mb-1">Tue, Dec 22 · 4:00–5:00 PM</p>
+                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">Next: Tuesday, December 22, 2026 · 4:00–5:00 PM</p>
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Experienced ArtUnity Volunteers, join us at Raphael House Assisted Living to create
                     greeting cards together with the residents!
