@@ -64,16 +64,16 @@ const eventLeadMembers = [
     bio: 'Matthew Le is a student at Bethesda-Chevy Chase High School. He enjoys creating artwork, exploring different art styles, and sharing his creativity with the community. He has also pursued his interest in art and design at the Maryland Institute College of Art (MICA). In his free time, he enjoys watching cartoons, especially SpongeBob SquarePants, his favorite animated character. He is excited to bring his imagination, creativity, and enthusiasm to the team.',
   },
   {
-    name: 'Richard Le',
-    role: 'Event Lead',
-    image: '/images/team/richard.png',
-    bio: 'Richard Le is a student at Bethesda-Chevy Chase High School. He enjoys playing sports, especially basketball with his brother. Richard loves helping others and sharing his passion for art by teaching and encouraging people to explore their creativity. He finds it especially rewarding to see the cards and artwork created by the team delivered to people in need throughout the community. He is excited to bring his kindness, enthusiasm, and love for helping others to the team.',
-  },
-  {
     name: 'Ela Weinstein',
     role: 'Event Lead',
     image: '/images/team/ela-weinstein.jpg',
     bio: 'Ela Weinstein is a student at Tilden Middle School who loves visual arts and music. In her free time, she enjoys playing the violin, singing, and listening to music. She looks forward to ArtUnity Youth volunteer events, where she can create artwork for the community while spending time with old friends and making new ones. The two-hour sessions always seem to fly by, and seeing what everyone has accomplished together makes the time feel even more worthwhile. She especially enjoys sharing her passion for art while bringing joy to others in the community.',
+  },
+  {
+    name: 'Richard Le',
+    role: 'Event Lead',
+    image: '/images/team/richard.png',
+    bio: 'Richard Le is a student at Bethesda-Chevy Chase High School. He enjoys playing sports, especially basketball with his brother. Richard loves helping others and sharing his passion for art by teaching and encouraging people to explore their creativity. He finds it especially rewarding to see the cards and artwork created by the team delivered to people in need throughout the community. He is excited to bring his kindness, enthusiasm, and love for helping others to the team.',
   },
 ];
 
