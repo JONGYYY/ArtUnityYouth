@@ -9,6 +9,7 @@ import { getUpcomingFriday, formatFridayLong } from '../../lib/friday';
 import type { EventItem, SessionInfo } from '../../lib/content';
 import { RMH_TIME_COMPACT, type RmhDate } from '../../lib/rmhDates';
 import RmhDateBadge, { rmhFlyerContainerStyle } from '../../components/events/RmhDateBadge';
+import { dateBadge, dateLines, longDate, type SessionDate, type UpcomingSchedules } from '../../lib/eventDates';
 import GiveBackStatement from '../../components/events/GiveBackStatement';
 
 const tilts = [1.5, -1.2, 1.8, -1.5, 1.1, -1.8, 1.4, -1.0];
@@ -21,6 +22,29 @@ const cardVariant = {
   hidden: { opacity: 0, y: 32 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 };
+function ScheduleLines({ dates }: { dates: SessionDate[] }) {
+  if (dates.length === 1) {
+    return (
+      <p className="font-accent text-sm text-rust mb-1">
+        {longDate(dates[0])} · {dates[0].time}
+      </p>
+    );
+  }
+  const lines = dateLines(dates);
+  return (
+    <>
+      {lines.map((line, i) => (
+        <p key={line} className={`font-accent text-sm text-rust${i === lines.length - 1 ? ' mb-1' : ''}`}>
+          {line}
+        </p>
+      ))}
+      <p className="font-body text-xs font-semibold text-ink/70 mb-1">
+        Next: {longDate(dates[0])} · {dates[0].time}
+      </p>
+    </>
+  );
+}
+
 const fadeIn = {
   hidden: { opacity: 0, y: 16 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -31,11 +55,13 @@ export default function EventsClient({
   pastEvents,
   sessionInfo,
   rmhDates,
+  schedules,
 }: {
   upcomingEvents: EventItem[];
   pastEvents: EventItem[];
   sessionInfo: SessionInfo;
   rmhDates: RmhDate[];
+  schedules: UpcomingSchedules;
 }) {
   const fridayDate = formatFridayLong(getUpcomingFriday());
   return (
@@ -154,6 +180,7 @@ export default function EventsClient({
             </motion.article>
 
             {/* Card-Making with Senior Residents at The Gardens of Traville */}
+            {schedules.traville.length > 0 && (
             <motion.article
               variants={cardVariant}
               whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
@@ -171,14 +198,12 @@ export default function EventsClient({
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
                   <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
-                    Nov 6, 20 &amp; Dec 18
+                    {dateBadge(schedules.traville)}
                   </span>
                 </div>
                 <div className="pt-4 pb-1 px-1">
                   <h3 className="font-heading text-lg text-ink mb-1">Card-Making with Senior Residents at The Gardens of Traville</h3>
-                  <p className="font-accent text-sm text-rust">Fri, Nov 6 &amp; Nov 20 · 4:00–6:00 PM</p>
-                  <p className="font-accent text-sm text-rust mb-1">Fri, Dec 18 · 4:00–5:00 PM</p>
-                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">Next: Friday, December 18, 2026 · 4:00–5:00 PM</p>
+                  <ScheduleLines dates={schedules.traville} />
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Create greeting cards together with senior residents at The Gardens of Traville, share
                     stories, and brighten their day.
@@ -186,8 +211,10 @@ export default function EventsClient({
                 </div>
               </Link>
             </motion.article>
+            )}
 
             {/* Cub Scout Pack 291 holiday card-making event */}
+            {schedules.cubScouts.length > 0 && (
             <motion.article
               variants={cardVariant}
               whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
@@ -205,12 +232,12 @@ export default function EventsClient({
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
                   <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
-                    Dec 20
+                    {dateBadge(schedules.cubScouts)}
                   </span>
                 </div>
                 <div className="pt-4 pb-1 px-1">
                   <h3 className="font-heading text-lg text-ink mb-1">Holiday Card-Making with Cub Scout Pack 291</h3>
-                  <p className="font-accent text-sm text-rust mb-1">Sunday, December 20 · 4:30–5:30 PM</p>
+                  <ScheduleLines dates={schedules.cubScouts} />
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Partner with Cub Scout Pack 291 to help ~25 K–5 scouts make handmade holiday cards
                     for senior centers and hospitals. A great leadership opportunity.
@@ -218,8 +245,10 @@ export default function EventsClient({
                 </div>
               </Link>
             </motion.article>
+            )}
 
             {/* Volunteer Card-Making at Raphael House */}
+            {schedules.raphael.length > 0 && (
             <motion.article
               variants={cardVariant}
               whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
@@ -237,14 +266,12 @@ export default function EventsClient({
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
                   <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
-                    Dec 4 &amp; 22
+                    {dateBadge(schedules.raphael)}
                   </span>
                 </div>
                 <div className="pt-4 pb-1 px-1">
                   <h3 className="font-heading text-lg text-ink mb-1">Volunteer Card-Making Event at Raphael House</h3>
-                  <p className="font-accent text-sm text-rust">Fri, Dec 4 · 4:00–5:30 PM</p>
-                  <p className="font-accent text-sm text-rust mb-1">Tue, Dec 22 · 4:00–5:00 PM</p>
-                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">Next: Tuesday, December 22, 2026 · 4:00–5:00 PM</p>
+                  <ScheduleLines dates={schedules.raphael} />
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Experienced ArtUnity Volunteers, join us at Raphael House Assisted Living to create
                     greeting cards together with the residents!
@@ -252,6 +279,7 @@ export default function EventsClient({
                 </div>
               </Link>
             </motion.article>
+            )}
 
             {/* Monthly Card Delivery & Visits at Ronald McDonald House */}
             <motion.article

@@ -1,6 +1,7 @@
 import EventsClient from './EventsClient';
 import { getEvents, getSessionInfo } from '../../lib/content';
 import { getUpcomingRmhDates } from '../../lib/rmhDates';
+import { getUpcomingSchedules } from '../../lib/eventDates';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,7 @@ export default async function EventsPage() {
       pastEvents={pastEvents}
       sessionInfo={sessionInfo}
       rmhDates={getUpcomingRmhDates(2)}
+      schedules={getUpcomingSchedules()}
     />
   );
 }
