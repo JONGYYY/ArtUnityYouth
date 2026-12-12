@@ -12,7 +12,7 @@ export type EventItem = {
 const events: EventItem[] = [
   {
     id: 'friday-cards',
-    title: 'Friday Card Sessions',
+    title: 'Friday Art & Kindness Sessions',
     date: 'Ongoing — Every Friday',
     location: 'Rockville Memorial Library',
     image: '/images/events/friday-cards/friday-3.png',
@@ -27,7 +27,7 @@ const events: EventItem[] = [
       '/images/events/friday-cards/friday-8.png',
     ],
     description:
-      'Every Friday, youth and community members gather at the Rockville Memorial Library to hand-illustrate encouragement cards for kids in local hospitals. Each session brings together volunteers of all ages to create heartfelt, one-of-a-kind cards filled with encouraging messages and colorful artwork — spreading joy to those who need it most.',
+      "Every Friday, youth and neighbors gather to hand-illustrate encouragement cards for children, families, seniors, and community members. No experience is needed, just bring yourself and a little heart. Come create art that shares kindness and brightens someone's day.",
     category: 'key',
   },
   {
