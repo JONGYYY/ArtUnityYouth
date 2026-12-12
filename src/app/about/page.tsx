@@ -168,7 +168,7 @@ const advisorMembers = [
   {
     name: 'Jierui Fang',
     role: 'Advisor',
-    image: '/images/team/Jierui.png',
+    image: '/images/team/Jierui.jpg',
     bio: 'Ms. Fang is a multidisciplinary designer who focuses on living systems across human and environmental scales. She is an MIT graduate in art and design with minors in computer science and biomedical engineering, and a Stanford Product Design graduate. As an Advisor to ArtUnity Youth, she brings an impact-focused lens to our work, supporting program design, outcomes measurement, and community partnerships so our initiatives stay grounded, effective, and sustainable.',
   },
   {
