@@ -9,13 +9,13 @@ import LightboxImage from '../common/LightboxImage';
 // and finding common ground. Intentionally distinct from the hero carousel.
 const images = [
   { src: '/images/events/screen-printing/workshop/workshop-12.png', alt: 'A young volunteer pulling a screen print' },
-  { src: '/images/events/friday-cards/jul-10-2026/candid-2.png', alt: 'A young artist drawing a get-well card' },
+  { src: '/images/events/friday-cards/jul-10-2026/candid-2.png', alt: 'A young artist drawing an encouragement card' },
   { src: '/images/events/murals/mural-4.png', alt: 'Youth painting a community mural together' },
   { src: '/images/events/screen-printing/workshop/workshop-17.png', alt: 'A child inking their own print' },
   { src: '/images/events/friday-cards/friday-1.png', alt: 'Volunteers illustrating cards side by side' },
   { src: '/images/events/pride-2026/pride-2.png', alt: 'Chalk messages of love and belonging' },
   { src: '/images/events/screen-printing/workshop/workshop-08.png', alt: 'Youth working the print press together' },
-  { src: '/images/events/friday-cards/jul-10-2026/candid-4.png', alt: 'Hands at work on get-well cards' },
+  { src: '/images/events/friday-cards/jul-10-2026/candid-4.png', alt: 'Hands at work on encouragement cards' },
   { src: '/images/events/mlk/submission-05.png', alt: 'A student artwork honoring Dr. King' },
   { src: '/images/events/screen-printing/workshop/workshop-19.png', alt: 'Finishing a hand-printed tote' },
   { src: '/images/events/friday-cards/friday-4.png', alt: 'Smiling volunteers with finished cards' },

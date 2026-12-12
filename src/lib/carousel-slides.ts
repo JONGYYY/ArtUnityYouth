@@ -21,7 +21,7 @@ export const FALLBACK_SLIDES: CarouselSlide[] = [
   { imageUrl: '/images/events/pride-2026/pride-4.png',                    caption: 'ArtUnity Youth at PRIDE 2026' },
   { imageUrl: '/images/events/screen-printing/sp-1.png',                  caption: 'Screen printing at Oktoberfest' },
   { imageUrl: '/images/events/murals/mural-2.png',                        caption: 'Love One Another mural — So What Else' },
-  { imageUrl: '/images/events/friday-cards/jul-10-2026/candid-1.png',     caption: 'Volunteers hand-illustrating get-well cards' },
+  { imageUrl: '/images/events/friday-cards/jul-10-2026/candid-1.png',     caption: 'Volunteers hand-illustrating encouragement cards' },
   { imageUrl: '/images/events/friday-cards/friday-3.png',                 caption: 'Friday Card Session — group with cards' },
   { imageUrl: '/images/events/pride-2026/pride-5.png',                    caption: 'ArtUnity team and community at PRIDE' },
   { imageUrl: '/images/events/friday-cards/jul-10-2026/candid-3.png',     caption: 'A young artist drawing a card' },

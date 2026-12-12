@@ -362,9 +362,9 @@ export default function FridaySessionsClient({
             <div className="mb-10 max-w-2xl">
               <span className="label-accent block mb-2">The artwork</span>
               <h2 className="font-heading text-3xl text-ink mb-2">Cards we&apos;ve drawn</h2>
-              <p className="font-body text-ink/60">A look at the get-well cards headed to hospital rooms.</p>
+              <p className="font-body text-ink/60">A look at the encouragement cards headed to hospital rooms.</p>
             </div>
-            <Gallery photos={cardPhotos} label="Get-well card" variant="polaroid" />
+            <Gallery photos={cardPhotos} label="Encouragement card" variant="polaroid" />
           </div>
         </section>
       )}
