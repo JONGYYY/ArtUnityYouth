@@ -46,7 +46,7 @@ from (values
   ('/images/events/screen-printing/sp-1.png',                  'Screen printing at Oktoberfest',                                10),
   ('/images/events/murals/mural-2.png',                        'Love One Another mural — So What Else',                         11),
   ('/images/events/friday-cards/jul-10-2026/candid-1.png',     'Volunteers hand-illustrating encouragement cards',            12),
-  ('/images/events/friday-cards/friday-3.png',                 'Friday Card Session — group with cards',                        13),
+  ('/images/events/friday-cards/friday-3.png',                 'Friday Art & Kindness Session — group with cards',              13),
   ('/images/events/pride-2026/pride-5.png',                    'ArtUnity team and community at PRIDE',                         14),
   ('/images/events/friday-cards/jul-10-2026/candid-3.png',     'A young artist drawing a card',                                15),
   ('/images/events/murals/mural-3.png',                        'Youth painting the community mural',                           16),

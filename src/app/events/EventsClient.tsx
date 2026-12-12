@@ -157,8 +157,8 @@ export default function EventsClient({
                 <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden">
                   <SmartImage
                     src="/images/events/friday-cards/group-photo.png"
-                    alt="Weekly Friday Drawing Session"
-                    placeholderText="Friday Drawing Session"
+                    alt="Weekly Friday Art & Kindness Sessions"
+                    placeholderText="Friday Art & Kindness Sessions"
                     className="object-cover"
                     fill
                     sizes="(max-width:768px) 100vw, 33vw"
@@ -168,12 +168,12 @@ export default function EventsClient({
                   </span>
                 </div>
                 <div className="pt-4 pb-1 px-1">
-                  <h3 className="font-heading text-lg text-ink mb-1">Weekly Friday Drawing Session</h3>
+                  <h3 className="font-heading text-lg text-ink mb-1">Weekly Friday Art &amp; Kindness Sessions</h3>
                   <p className="font-accent text-sm text-rust mb-1">{fridayDate}</p>
                   <p className="font-body text-xs text-ink/60 mb-0.5">🕓 {sessionInfo.time}</p>
                   <p className="font-body text-xs text-ink/50 mb-2">📍 {sessionInfo.location}</p>
-                  <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
-                    Hand-draw encouragement cards for kids in local hospitals. All ages and skill levels — supplies on us.
+                  <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-3">
+                    Every Friday, youth and neighbors gather to hand-illustrate encouragement cards for children, families, seniors, and community members.
                   </p>
                 </div>
               </Link>
@@ -350,7 +350,7 @@ export default function EventsClient({
         </div>
       </section>
 
-      {/* ── Featured: Friday Drawing Sessions ────────────────── */}
+      {/* ── Featured: Friday Art & Kindness Sessions ─────────── */}
       <section className="pb-20 bg-cream">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <Link href="/events/friday-sessions" className="block group focus-visible:outline-none">
@@ -365,8 +365,8 @@ export default function EventsClient({
                 <div className="relative min-h-[240px] lg:min-h-full">
                   <SmartImage
                     src="/images/events/friday-cards/group-photo.png"
-                    alt="Friday Drawing Sessions"
-                    placeholderText="Friday Drawing Sessions"
+                    alt="Friday Art & Kindness Sessions"
+                    placeholderText="Friday Art & Kindness Sessions"
                     className="object-cover"
                     fill
                     sizes="(max-width:1024px) 100vw, 50vw"
@@ -378,11 +378,13 @@ export default function EventsClient({
                   <h2 className="font-display text-4xl lg:text-5xl tracking-wide mb-4 leading-none">
                     WEEKLY FRIDAY
                     <br />
-                    DRAWING SESSIONS
+                    ART &amp; KINDNESS SESSIONS
                   </h2>
                   <p className="font-body text-cream/75 leading-relaxed mb-6 max-w-md">
-                    Hand-draw encouragement cards for kids in local hospitals. All ages, all skill levels,
-                    supplies on us. Come make art that brightens someone&apos;s day.
+                    Every Friday, youth and neighbors gather to hand-illustrate encouragement cards for
+                    children, families, seniors, and community members. No experience is needed, just
+                    bring yourself and a little heart. Come create art that shares kindness and brightens
+                    someone&apos;s day.
                   </p>
                   <span className="inline-flex items-center gap-2 font-body text-sm font-semibold tracking-widest uppercase text-ochre group-hover:gap-3 transition-all">
                     Join a Friday Session →
