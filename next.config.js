@@ -11,6 +11,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // Vercel's image optimization quota is exhausted; files in /public are pre-sized instead.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
