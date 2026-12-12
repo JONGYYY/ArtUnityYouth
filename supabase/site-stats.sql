@@ -4,7 +4,7 @@
 create table if not exists site_stats (
   id                 int primary key default 1,
   people_impacted    int not null default 3200,
-  art_events         int not null default 75,
+  art_events         int not null default 80,
   volunteers         int not null default 170,
   community_partners int not null default 50,
   updated_at         timestamptz not null default now(),
