@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
@@ -9,7 +9,7 @@ import type { SiteStats } from '../../lib/content';
 import ImpactStats from './ImpactStats';
 
 /* ── Carousel ─────────────────────────────────────────────────── */
-const INTERVAL_MS = 10000;
+const INTERVAL_MS = 7000;
 // Above this many slides, show a "5 / N" counter instead of one dot per photo.
 const MAX_DOTS = 12;
 
@@ -36,6 +36,12 @@ const slideVariants = {
   exit:   { opacity: 0, scale: 0.97, transition: { duration: 0.8, ease: 'easeIn' } },
 };
 
+const reducedSlideVariants = {
+  enter:  { opacity: 0 },
+  center: { opacity: 1, transition: { duration: 0.3 } },
+  exit:   { opacity: 0, transition: { duration: 0.2 } },
+};
+
 // Slides come from the Homepage Carousel admin section (carousel_slides),
 // or the built-in fallback list when that table is empty or unreachable.
 export default function Hero({
@@ -49,6 +55,7 @@ export default function Hero({
 }) {
   const [index, setIndex]   = useState(0);
   const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
   const images = slides.length ? slides : FALLBACK_SLIDES;
   const current = images[index % images.length];
 
@@ -56,10 +63,11 @@ export default function Hero({
   const prev = useCallback(() => setIndex(i => (i - 1 + images.length) % images.length), [images.length]);
 
   useEffect(() => {
-    if (paused) return;
+    // Reduced-motion users advance the slides themselves with the arrows and dots.
+    if (paused || reduceMotion) return;
     const id = setTimeout(next, INTERVAL_MS);
     return () => clearTimeout(id);
-  }, [index, paused, next]);
+  }, [index, paused, reduceMotion, next]);
 
   return (
     <section className="relative flex flex-col justify-center overflow-hidden bg-cream texture-dots">
@@ -189,7 +197,7 @@ export default function Hero({
               <AnimatePresence mode="sync">
                 <motion.div
                   key={current.id}
-                  variants={slideVariants}
+                  variants={reduceMotion ? reducedSlideVariants : slideVariants}
                   initial="enter" animate="center" exit="exit"
                   className="absolute inset-0 bg-parch"
                 >

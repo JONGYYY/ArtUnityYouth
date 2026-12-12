@@ -11,6 +11,9 @@ export type CarouselSlide = {
 export const FALLBACK_SLIDES: CarouselSlide[] = [
   { imageUrl: '/images/about/mission.jpg',                                caption: 'Youth creating art together' },
   { imageUrl: '/images/carousel/hand-drawn-holiday-cards.jpg',            caption: 'Hand-drawn holiday cards made by ArtUnity Youth volunteers' },
+  { imageUrl: '/images/carousel/senior-visit-cards-table.jpg',            caption: 'Youth volunteers with handmade holiday cards at a senior residence' },
+  { imageUrl: '/images/carousel/senior-visit-group.jpg',                  caption: 'Senior residents and youth volunteers sharing holiday cards' },
+  { imageUrl: '/images/carousel/senior-visit-drawing.jpg',                caption: 'Making holiday cards together with senior residents' },
   { imageUrl: '/images/carousel/senior-residents-group.jpg',              caption: 'Card-making with senior residents' },
   { imageUrl: '/images/carousel/senior-resident-sharing-card.jpg',        caption: 'Sharing a handmade card with a senior resident' },
   { imageUrl: '/images/carousel/senior-residents-card-table.jpg',         caption: 'Handmade cards at the senior residents event' },
