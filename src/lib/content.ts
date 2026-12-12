@@ -169,10 +169,10 @@ export type SiteStats = {
 
 export const FALLBACK_STATS: SiteStats = {
   peopleImpacted: 3200,
-  artEvents: 75,
+  artEvents: 80,
   volunteers: 170,
   communityPartners: 50,
-  updatedAt: '2026-12-12T16:10:00Z',
+  updatedAt: '2026-12-12T16:15:00Z',
 };
 
 export function toSiteStats(row: Record<string, unknown> | null | undefined): SiteStats | null {
