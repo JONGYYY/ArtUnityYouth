@@ -173,7 +173,7 @@ export default function EventsClient({
                   <p className="font-body text-xs text-ink/60 mb-0.5">🕓 {sessionInfo.time}</p>
                   <p className="font-body text-xs text-ink/50 mb-2">📍 {sessionInfo.location}</p>
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
-                    Hand-draw get-well cards for kids in local hospitals. All ages and skill levels — supplies on us.
+                    Hand-draw encouragement cards for kids in local hospitals. All ages and skill levels — supplies on us.
                   </p>
                 </div>
               </Link>
@@ -381,7 +381,7 @@ export default function EventsClient({
                     DRAWING SESSIONS
                   </h2>
                   <p className="font-body text-cream/75 leading-relaxed mb-6 max-w-md">
-                    Hand-draw get-well cards for kids in local hospitals. All ages, all skill levels,
+                    Hand-draw encouragement cards for kids in local hospitals. All ages, all skill levels,
                     supplies on us. Come make art that brightens someone&apos;s day.
                   </p>
                   <span className="inline-flex items-center gap-2 font-body text-sm font-semibold tracking-widest uppercase text-ochre group-hover:gap-3 transition-all">

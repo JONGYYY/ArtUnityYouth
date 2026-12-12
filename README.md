@@ -100,7 +100,7 @@ If your Supabase secret / service role key was ever shared (chat, screenshots, c
 - **Home**: Landing page with hero section, mission statement, and impact metrics
 - **About**: Organization history, team members, and detailed mission
 - **Events**: Upcoming and past art events
-- **Friday Sessions** (`/events/friday-sessions`): Dedicated landing page for the weekly get-well card sessions — next-session details, live RSVP sign-up, and photo galleries
+- **Friday Sessions** (`/events/friday-sessions`): Dedicated landing page for the weekly encouragement card sessions — next-session details, live RSVP sign-up, and photo galleries
 - **Get Involved**: Volunteer opportunities, donation options, and partnership info
 - **Contact**: Contact form and location information
 

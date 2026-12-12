@@ -21,7 +21,7 @@ export const fridaySessions: FridaySession[] = [
   {
     id: 'session-2026-07-10',
     date: 'July 10, 2026',
-    note: 'A packed table of volunteers of all ages hand-illustrating get-well cards for children in local hospitals — capped off with our weekly group photo.',
+    note: 'A packed table of volunteers of all ages hand-illustrating encouragement cards for children in local hospitals — capped off with our weekly group photo.',
     cardPhotos: [],
     candidPhotos: [
       '/images/events/friday-cards/jul-10-2026/candid-1.png',
@@ -40,7 +40,7 @@ export const fridaySessions: FridaySession[] = [
   {
     id: 'session-latest',
     date: 'A Recent Friday',
-    note: 'A full table of volunteers illustrating get-well cards for young hospital patients.',
+    note: 'A full table of volunteers illustrating encouragement cards for young hospital patients.',
     cardPhotos: [
       '/images/events/friday-cards/friday-2.png',
       '/images/events/friday-cards/friday-5.png',
