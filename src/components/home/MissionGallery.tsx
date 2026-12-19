@@ -9,6 +9,12 @@ import LightboxImage from '../common/LightboxImage';
 // and finding common ground. Intentionally distinct from the hero carousel.
 const images = [
   { src: '/images/events/screen-printing/workshop/workshop-12.png', alt: 'A young volunteer pulling a screen print' },
+  { src: '/images/mission/senior-visit-1.jpg', alt: 'Youth volunteers making holiday cards alongside a senior resident' },
+  { src: '/images/mission/senior-visit-2.jpg', alt: 'Youth volunteers sharing a handmade card with a senior resident' },
+  { src: '/images/mission/senior-visit-3.jpg', alt: 'A senior resident admiring handmade holiday cards' },
+  { src: '/images/mission/senior-visit-4.jpg', alt: 'Youth volunteers drawing holiday cards at a senior residence' },
+  { src: '/images/mission/senior-visit-5.jpg', alt: 'Senior residents and youth volunteers drawing cards together' },
+  { src: '/images/mission/senior-visit-6.jpg', alt: 'A senior resident holding a hand-drawn holiday card' },
   { src: '/images/events/friday-cards/jul-10-2026/candid-2.png', alt: 'A young artist drawing an encouragement card' },
   { src: '/images/events/murals/mural-4.png', alt: 'Youth painting a community mural together' },
   { src: '/images/events/screen-printing/workshop/workshop-17.png', alt: 'A child inking their own print' },
