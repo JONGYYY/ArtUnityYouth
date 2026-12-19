@@ -75,6 +75,12 @@ const eventLeadMembers = [
     image: '/images/team/richard.png',
     bio: 'Richard Le is a student at Bethesda-Chevy Chase High School. He enjoys playing sports, especially basketball with his brother. Richard loves helping others and sharing his passion for art by teaching and encouraging people to explore their creativity. He finds it especially rewarding to see the cards and artwork created by the team delivered to people in need throughout the community. He is excited to bring his kindness, enthusiasm, and love for helping others to the team.',
   },
+  {
+    name: 'Saadat Kydyrmysherva',
+    role: 'Event Lead',
+    image: '/images/team/saadat-kydyrmysherva.jpg',
+    bio: 'Saadat Kydyrmysherva is a student at Wootton High School who enjoys both art and science. Chemistry is her favorite subject, and she is curious about how things work at the molecular level. She hopes to pursue scientific research in the future while continuing to explore her creative interests.\n\nAs the lead of ArtUnity Youth, Saadat looks forward to sharing the stories behind our artwork, capturing special moments at community events, and using social media to introduce more people to our mission. She believes that art can bring people from different backgrounds together and is excited to help more young people discover the joy of creating, volunteering, and giving back to their community.',
+  },
 ];
 
 const ambassadorMembers = [
@@ -228,7 +234,7 @@ function MemberCard({ member, expanded, onToggle }: { member: Member; expanded: 
         <p
           ref={bioRef}
           id={`bio-${member.name.replace(/\W+/g, '-')}`}
-          className={`font-body text-[13px] text-ink/60 leading-relaxed ${expanded ? '' : 'line-clamp-5'}`}
+          className={`font-body text-[13px] text-ink/60 leading-relaxed whitespace-pre-line ${expanded ? '' : 'line-clamp-5'}`}
         >
           {member.bio}
         </p>
@@ -252,26 +258,36 @@ function MemberCard({ member, expanded, onToggle }: { member: Member; expanded: 
 // items-start so neighbours keep their own height instead of stretching to match it.
 const DEFAULT_COLS = 'sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5';
 
+// Centered rows: 1 / 2 / 3 / 4 across, so a short last row sits in the middle (gap-5 = 1.25rem).
+const CENTERED_ITEM =
+  'w-full sm:w-[calc((100%_-_1.25rem)/2)] md:w-[calc((100%_-_2.5rem)/3)] lg:w-[calc((100%_-_3.75rem)/4)]';
+
 function TeamGrid({
   members,
   className = '',
   cols = DEFAULT_COLS,
+  centered = false,
 }: {
   members: Member[];
   className?: string;
   cols?: string;
+  centered?: boolean;
 }) {
   const [expandedName, setExpandedName] = useState<string | null>(null);
 
   return (
     <motion.div
       variants={stagger}
-      className={`grid grid-cols-1 ${cols} gap-5 ${
+      className={`${centered ? 'flex flex-wrap justify-center' : `grid grid-cols-1 ${cols}`} gap-5 ${
         expandedName ? 'items-start' : 'items-stretch'
       } ${className}`}
     >
       {members.map((member) => (
-        <motion.div key={member.name} variants={fadeUp} className={expandedName ? '' : 'h-full'}>
+        <motion.div
+          key={member.name}
+          variants={fadeUp}
+          className={`${centered ? CENTERED_ITEM : ''} ${expandedName ? '' : 'h-full'}`}
+        >
           <MemberCard
             member={member}
             expanded={expandedName === member.name}
@@ -371,7 +387,7 @@ export default function About() {
             <motion.h3 variants={fadeUp} className="font-display text-2xl tracking-widest text-ink/40 uppercase mb-8">
               Event Leads
             </motion.h3>
-            <TeamGrid members={eventLeadMembers} cols="sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6" className="mb-16" />
+            <TeamGrid members={eventLeadMembers} centered className="mb-16" />
 
             <motion.h3 variants={fadeUp} className="font-display text-2xl tracking-widest text-ink/40 uppercase mb-8">
               Youth Ambassadors
