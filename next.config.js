@@ -3,6 +3,10 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   transpilePackages: ['@heroicons/react'],
+  env: {
+    // Feeds the homepage "Updated" date, so every deploy counts as a site update.
+    SITE_BUILT_AT: new Date().toISOString(),
+  },
   async redirects() {
     return [
       { source: '/events/winter-card-making', destination: '/events/raphael-house-card-making', permanent: true },

@@ -198,6 +198,37 @@ export async function getSiteStats(): Promise<SiteStats> {
   }
 }
 
+const CONTENT_TABLES = ['events', 'friday_sessions', 'carousel_slides'] as const;
+
+async function latestContentCreatedAt(): Promise<string[]> {
+  try {
+    const supabase = createSupabaseServerClient();
+    const rows = await Promise.all(
+      CONTENT_TABLES.map((table) =>
+        supabase.from(table).select('created_at').order('created_at', { ascending: false }).limit(1).maybeSingle(),
+      ),
+    );
+    return rows.flatMap(({ data, error }) =>
+      !error && typeof data?.created_at === 'string' ? [data.created_at] : [],
+    );
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * When the website last changed: the newest of the stats save, the production build
+ * (SITE_BUILT_AT, stamped in next.config.js) and the newest admin-added content.
+ * Content tables only have created_at, so admin edits to existing rows don't count.
+ */
+export async function getSiteUpdatedAt(statsUpdatedAt: string): Promise<string> {
+  const now = Date.now();
+  const times = [statsUpdatedAt, process.env.SITE_BUILT_AT, ...(await latestContentCreatedAt())]
+    .map((iso) => (iso ? Date.parse(iso) : NaN))
+    .filter((t) => Number.isFinite(t) && t <= now);
+  return new Date(times.length ? Math.max(...times) : Date.parse(statsUpdatedAt)).toISOString();
+}
+
 /** "Dec 4", in Eastern time. Formatted on the server so client hydration matches. */
 export function formatStatsUpdated(iso: string): string {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }).format(
