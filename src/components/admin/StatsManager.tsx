@@ -56,8 +56,9 @@ export default function StatsManager({
     <div>
       <h1 className="font-display text-4xl tracking-wide text-ink mb-2">SITE STATS</h1>
       <p className="font-body text-ink/60 mb-8">
-        The impact numbers on the home page. Each is shown with a &quot;+&quot; after it, and saving
-        sets the &quot;Updated&quot; date next to the Live dot.
+        The impact numbers on the home page. Each is shown with a &quot;+&quot; after it. The
+        &quot;Updated&quot; date next to the Live dot shows the latest website update: a save here, a
+        new event or Friday session, or a site deploy.
       </p>
 
       {!tableReady && (
