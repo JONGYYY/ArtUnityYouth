@@ -9,7 +9,17 @@ import { getUpcomingFriday, formatFridayLong } from '../../lib/friday';
 import type { EventItem, SessionInfo } from '../../lib/content';
 import { RMH_TIME_COMPACT, type RmhDate } from '../../lib/rmhDates';
 import RmhDateBadge, { rmhFlyerContainerStyle } from '../../components/events/RmhDateBadge';
-import { dateBadge, dateLines, longDate, type SessionDate, type UpcomingSchedules } from '../../lib/eventDates';
+import {
+  dateBadge,
+  dateLines,
+  longDate,
+  windowBadge,
+  windowRange,
+  type SessionDate,
+  type UpcomingSchedules,
+  type WindowStatuses,
+} from '../../lib/eventDates';
+import { MLK_CONTEST } from './mlk-art-contest/contest';
 import GiveBackStatement from '../../components/events/GiveBackStatement';
 
 const tilts = [1.5, -1.2, 1.8, -1.5, 1.1, -1.8, 1.4, -1.0];
@@ -56,12 +66,14 @@ export default function EventsClient({
   sessionInfo,
   rmhDates,
   schedules,
+  windows,
 }: {
   upcomingEvents: EventItem[];
   pastEvents: EventItem[];
   sessionInfo: SessionInfo;
   rmhDates: RmhDate[];
   schedules: UpcomingSchedules;
+  windows: WindowStatuses;
 }) {
   const fridayDate = formatFridayLong(getUpcomingFriday());
   return (
@@ -275,6 +287,43 @@ export default function EventsClient({
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Experienced ArtUnity Volunteers, join us at Raphael House Assisted Living to create
                     greeting cards together with the residents!
+                  </p>
+                </div>
+              </Link>
+            </motion.article>
+            )}
+
+            {/* Annual Martin Luther King Jr. Art Contest */}
+            {windows.mlkContest.phase !== 'closed' && (
+            <motion.article
+              variants={cardVariant}
+              whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
+              style={{ rotate: tilts[5] }}
+              className="polaroid cursor-pointer"
+            >
+              <Link href={MLK_CONTEST.href} className="block focus-visible:outline-none">
+                <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden">
+                  <SmartImage
+                    src={MLK_CONTEST.flyer}
+                    alt={`${MLK_CONTEST.title} flyer`}
+                    placeholderText="MLK Art Contest"
+                    className="object-cover object-top"
+                    fill
+                    sizes="(max-width:768px) 100vw, 33vw"
+                  />
+                  <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
+                    {windowBadge(windows.mlkContest)}
+                  </span>
+                </div>
+                <div className="pt-4 pb-1 px-1">
+                  <h3 className="font-heading text-lg text-ink mb-1">{MLK_CONTEST.title}</h3>
+                  <p className="font-accent text-sm text-rust mb-1">Entries open {windowRange(windows.mlkContest)}</p>
+                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">
+                    Middle school &amp; up · 10 SSL hours + a certificate
+                  </p>
+                  <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
+                    Create art that honors Dr. King and celebrates diversity. Awards for the top three,
+                    and winners go on our website!
                   </p>
                 </div>
               </Link>

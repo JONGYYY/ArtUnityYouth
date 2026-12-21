@@ -140,3 +140,53 @@ export function dateLines(dates: SessionDate[]): string[] {
 
 /** "Tuesday, December 22, 2026" */
 export const longDate = (d: SessionDate) => `${d.weekday}, ${d.month} ${d.day}, ${d.year}`;
+
+// Multi-day windows, such as a contest's entry period. A window stays listed through
+// 11:59 PM Eastern on its closing day.
+
+export interface EventWindow {
+  /** "YYYY-MM-DD" */
+  opens: string;
+  closes: string;
+}
+
+export const EVENT_WINDOWS = {
+  mlkContest: { opens: '2027-01-04', closes: '2027-01-29' },
+} satisfies Record<string, EventWindow>;
+
+export type WindowKey = keyof typeof EVENT_WINDOWS;
+
+export interface WindowStatus {
+  phase: 'before' | 'open' | 'closed';
+  opens: SessionDate;
+  closes: SessionDate;
+}
+
+export type WindowStatuses = Record<WindowKey, WindowStatus>;
+
+const allDay = (date: string) => toSessionDate({ date, start: '00:00', end: '23:59' });
+
+export function windowStatus(window: EventWindow, now: Date = new Date()): WindowStatus {
+  const { today } = easternNow(now);
+  const phase = today > window.closes ? 'closed' : today < window.opens ? 'before' : 'open';
+  return { phase, opens: allDay(window.opens), closes: allDay(window.closes) };
+}
+
+export function getWindowStatuses(now: Date = new Date()): WindowStatuses {
+  return Object.fromEntries(
+    Object.entries(EVENT_WINDOWS).map(([key, w]) => [key, windowStatus(w, now)]),
+  ) as WindowStatuses;
+}
+
+/** "Jan 4 – 29", or "Jan 25 – Feb 3" across months. */
+export function windowBadge({ opens, closes }: WindowStatus): string {
+  const end = opens.month === closes.month ? `${closes.day}` : `${closes.monthShort} ${closes.day}`;
+  return `${opens.monthShort} ${opens.day} – ${end}`;
+}
+
+/** "January 4 – 29, 2027", widening to "December 28, 2026 – January 5, 2027" across years. */
+export function windowRange({ opens, closes }: WindowStatus): string {
+  if (opens.year !== closes.year) return `${opens.month} ${opens.day}, ${opens.year} – ${closes.month} ${closes.day}, ${closes.year}`;
+  const end = opens.month === closes.month ? `${closes.day}` : `${closes.month} ${closes.day}`;
+  return `${opens.month} ${opens.day} – ${end}, ${closes.year}`;
+}
