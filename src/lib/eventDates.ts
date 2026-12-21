@@ -24,6 +24,7 @@ export const EVENT_SESSIONS = {
     { date: '2026-12-22', start: '16:00', end: '17:00' },
   ],
   cubScouts: [{ date: '2026-12-20', start: '16:30', end: '17:30' }],
+  lunarNewYear: [{ date: '2027-01-24', start: '16:00', end: '18:00' }],
   valentines: [{ date: '2027-02-12', start: '16:00', end: '18:00' }],
 } satisfies Record<string, EventSession[]>;
 

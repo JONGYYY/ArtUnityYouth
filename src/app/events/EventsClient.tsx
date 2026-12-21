@@ -122,7 +122,7 @@ export default function EventsClient({
                       src={ev.coverImage}
                       alt={ev.title}
                       placeholderText={ev.title}
-                      className="object-cover object-[center_30%]"
+                      className="object-cover object-[center_20%]"
                       fill
                       sizes="(max-width:768px) 100vw, (max-width:1280px) 33vw, 20vw"
                     />
@@ -324,6 +324,40 @@ export default function EventsClient({
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Create art that honors Dr. King and celebrates diversity. Awards for the top three,
                     and winners go on our website!
+                  </p>
+                </div>
+              </Link>
+            </motion.article>
+            )}
+
+            {/* Lunar New Year Celebration with Seniors at Heritage House */}
+            {schedules.lunarNewYear.length > 0 && (
+            <motion.article
+              variants={cardVariant}
+              whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
+              style={{ rotate: tilts[3] }}
+              className="polaroid cursor-pointer"
+            >
+              <Link href="/events/lunar-new-year-heritage-house" className="block focus-visible:outline-none">
+                <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden">
+                  <SmartImage
+                    src="/images/events/lunar-new-year-2027/flyer.jpg"
+                    alt="Lunar New Year Celebration at Heritage House flyer"
+                    placeholderText="Lunar New Year Celebration"
+                    className="object-cover object-[center_20%]"
+                    fill
+                    sizes="(max-width:768px) 100vw, 33vw"
+                  />
+                  <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
+                    {dateBadge(schedules.lunarNewYear)}
+                  </span>
+                </div>
+                <div className="pt-4 pb-1 px-1">
+                  <h3 className="font-heading text-lg text-ink mb-1">Lunar New Year Celebration with Seniors at Heritage House</h3>
+                  <ScheduleLines dates={schedules.lunarNewYear} />
+                  <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
+                    Welcome the Year of the Goat with senior residents: make Lunar New Year cards and festive
+                    art, and share stories and traditions together.
                   </p>
                 </div>
               </Link>
