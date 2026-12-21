@@ -330,6 +330,40 @@ export default function EventsClient({
             </motion.article>
             )}
 
+            {/* Valentine's Card-Making with Seniors at The Gardens of Traville */}
+            {schedules.valentines.length > 0 && (
+            <motion.article
+              variants={cardVariant}
+              whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
+              style={{ rotate: tilts[1] }}
+              className="polaroid cursor-pointer"
+            >
+              <Link href="/events/valentines-card-making" className="block focus-visible:outline-none">
+                <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden">
+                  <SmartImage
+                    src="/images/events/valentines-2027/flyer.jpg"
+                    alt="Valentine's Card-Making at The Gardens of Traville flyer"
+                    placeholderText="Valentine's Card-Making"
+                    className="object-cover object-top"
+                    fill
+                    sizes="(max-width:768px) 100vw, 33vw"
+                  />
+                  <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
+                    {dateBadge(schedules.valentines)}
+                  </span>
+                </div>
+                <div className="pt-4 pb-1 px-1">
+                  <h3 className="font-heading text-lg text-ink mb-1">Valentine&rsquo;s Card-Making with Seniors at The Gardens of Traville</h3>
+                  <ScheduleLines dates={schedules.valentines} />
+                  <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
+                    Make Valentine&rsquo;s cards with senior residents for their family and loved ones, share
+                    stories, and spread a little love together.
+                  </p>
+                </div>
+              </Link>
+            </motion.article>
+            )}
+
             {/* Monthly Card Delivery & Visits at Ronald McDonald House */}
             <motion.article
               variants={cardVariant}
