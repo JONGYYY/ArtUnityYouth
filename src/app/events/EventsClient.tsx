@@ -355,6 +355,7 @@ export default function EventsClient({
                 <div className="pt-4 pb-1 px-1">
                   <h3 className="font-heading text-lg text-ink mb-1">Lunar New Year Celebration with Seniors at Heritage House</h3>
                   <ScheduleLines dates={schedules.lunarNewYear} />
+                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">95 Dawson Avenue, Rockville, MD 20850</p>
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Welcome the Year of the Goat with senior residents: make Lunar New Year cards and festive
                     art, and share stories and traditions together.
@@ -389,6 +390,7 @@ export default function EventsClient({
                 <div className="pt-4 pb-1 px-1">
                   <h3 className="font-heading text-lg text-ink mb-1">Valentine&rsquo;s Card-Making with Seniors at The Gardens of Traville</h3>
                   <ScheduleLines dates={schedules.valentines} />
+                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">14431 Traville Gardens Circle, Rockville, MD 20850</p>
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
                     Make Valentine&rsquo;s cards with senior residents for their family and loved ones, share
                     stories, and spread a little love together.
