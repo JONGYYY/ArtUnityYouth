@@ -344,7 +344,7 @@ export default function EventsClient({
                     src="/images/events/lunar-new-year-2027/flyer.jpg"
                     alt="Lunar New Year Celebration at Heritage House flyer"
                     placeholderText="Lunar New Year Celebration"
-                    className="object-cover object-[center_20%]"
+                    className="object-cover object-[center_45%]"
                     fill
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
@@ -378,7 +378,7 @@ export default function EventsClient({
                     src="/images/events/valentines-2027/flyer.jpg"
                     alt="Valentine's Card-Making at The Gardens of Traville flyer"
                     placeholderText="Valentine's Card-Making"
-                    className="object-cover object-top"
+                    className="object-cover object-[center_50%]"
                     fill
                     sizes="(max-width:768px) 100vw, 33vw"
                   />
