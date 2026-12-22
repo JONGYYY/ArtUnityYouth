@@ -13,8 +13,10 @@ import {
   dateBadge,
   dateLines,
   longDate,
+  seriesLabel,
   windowBadge,
   windowRange,
+  type SeriesStatuses,
   type SessionDate,
   type UpcomingSchedules,
   type WindowStatuses,
@@ -67,6 +69,7 @@ export default function EventsClient({
   rmhDates,
   schedules,
   windows,
+  series,
 }: {
   upcomingEvents: EventItem[];
   pastEvents: EventItem[];
@@ -74,6 +77,7 @@ export default function EventsClient({
   rmhDates: RmhDate[];
   schedules: UpcomingSchedules;
   windows: WindowStatuses;
+  series: SeriesStatuses;
 }) {
   const fridayDate = formatFridayLong(getUpcomingFriday());
   return (
@@ -186,6 +190,47 @@ export default function EventsClient({
                   <p className="font-body text-xs text-ink/50 mb-2">📍 {sessionInfo.location}</p>
                   <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-3">
                     Every Friday, youth and neighbors gather to hand-illustrate encouragement cards for children, families, seniors, and community members.
+                  </p>
+                </div>
+              </Link>
+            </motion.article>
+
+            {/* Weekly Sunday card-making at Rockville Memorial Library */}
+            <motion.article
+              variants={cardVariant}
+              whileHover={{ y: -8, rotate: 0, transition: { duration: 0.25 } }}
+              style={{ rotate: tilts[6] }}
+              className="polaroid cursor-pointer"
+            >
+              <Link href="/events/rockville-library-sundays" className="block focus-visible:outline-none">
+                <div className="relative w-full aspect-[4/3] bg-parch overflow-hidden">
+                  <SmartImage
+                    src="/images/events/rockville-library-sundays/flyer.jpg"
+                    alt="Sunday Card-Making at Rockville Memorial Library flyer"
+                    placeholderText="Sunday Card-Making"
+                    className="object-cover object-[center_45%]"
+                    fill
+                    sizes="(max-width:768px) 100vw, 33vw"
+                  />
+                  <span className="absolute top-2 left-2 bg-teal text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
+                    {seriesLabel(series.rockvilleSundays)}
+                  </span>
+                  <span className="absolute top-2 right-2 bg-rust text-cream font-body text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm">
+                    New in 2027
+                  </span>
+                </div>
+                <div className="pt-4 pb-1 px-1">
+                  <h3 className="font-heading text-lg text-ink mb-1">Sunday Card-Making at Rockville Memorial Library</h3>
+                  <p className="font-accent text-sm text-rust mb-1">
+                    Every Sunday · {series.rockvilleSundays.next.time}
+                  </p>
+                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">
+                    {series.rockvilleSundays.started ? 'Next' : 'Starts'}: {longDate(series.rockvilleSundays.next)}
+                  </p>
+                  <p className="font-body text-xs font-semibold text-ink/70 mb-1">21 Maryland Ave, Rockville, MD 20850</p>
+                  <p className="font-body text-xs text-ink/60 leading-relaxed line-clamp-2">
+                    New in 2027: make handmade cards every Sunday afternoon to brighten someone&rsquo;s day
+                    in our community.
                   </p>
                 </div>
               </Link>
