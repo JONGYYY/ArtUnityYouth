@@ -192,3 +192,60 @@ export function windowRange({ opens, closes }: WindowStatus): string {
   const end = opens.month === closes.month ? `${closes.day}` : `${closes.month} ${closes.day}`;
   return `${opens.month} ${opens.day} – ${end}, ${closes.year}`;
 }
+
+// Weekly series. Each week's session stays "next" until it ends (Eastern), then the
+// series rolls forward to the following week.
+
+export interface WeeklySeries {
+  /** First session, "YYYY-MM-DD" */
+  starts: string;
+  /** 24-hour "HH:MM", Eastern */
+  start: string;
+  end: string;
+}
+
+export const WEEKLY_SERIES = {
+  rockvilleSundays: { starts: '2027-01-17', start: '16:00', end: '18:00' },
+} satisfies Record<string, WeeklySeries>;
+
+export type SeriesKey = keyof typeof WEEKLY_SERIES;
+
+export interface SeriesStatus {
+  /** False until the first session has ended */
+  started: boolean;
+  first: SessionDate;
+  next: SessionDate;
+}
+
+export type SeriesStatuses = Record<SeriesKey, SeriesStatus>;
+
+function addDays(iso: string, days: number): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d + days));
+  return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+}
+
+export function seriesStatus(series: WeeklySeries, now: Date = new Date()): SeriesStatus {
+  const et = easternNow(now);
+  const session = (date: string) => ({ date, start: series.start, end: series.end });
+  let next = series.starts;
+  while (next < et.today || (next === et.today && et.minutes >= toMinutes(series.end))) {
+    next = addDays(next, 7);
+  }
+  return {
+    started: next !== series.starts,
+    first: toSessionDate(session(series.starts)),
+    next: toSessionDate(session(next)),
+  };
+}
+
+export function getSeriesStatuses(now: Date = new Date()): SeriesStatuses {
+  return Object.fromEntries(
+    Object.entries(WEEKLY_SERIES).map(([key, s]) => [key, seriesStatus(s, now)]),
+  ) as SeriesStatuses;
+}
+
+/** "Starts Sun, Jan 17" before the first session, then "Next: Sun, Jan 24". */
+export function seriesLabel({ started, next }: SeriesStatus): string {
+  return `${started ? 'Next:' : 'Starts'} ${next.weekdayShort}, ${next.monthShort} ${next.day}`;
+}

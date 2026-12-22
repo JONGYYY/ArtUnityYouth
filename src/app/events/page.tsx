@@ -1,7 +1,7 @@
 import EventsClient from './EventsClient';
 import { getEvents, getSessionInfo } from '../../lib/content';
 import { getUpcomingRmhDates } from '../../lib/rmhDates';
-import { getUpcomingSchedules, getWindowStatuses } from '../../lib/eventDates';
+import { getSeriesStatuses, getUpcomingSchedules, getWindowStatuses } from '../../lib/eventDates';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +18,7 @@ export default async function EventsPage() {
       rmhDates={getUpcomingRmhDates(2)}
       schedules={getUpcomingSchedules()}
       windows={getWindowStatuses()}
+      series={getSeriesStatuses()}
     />
   );
 }
